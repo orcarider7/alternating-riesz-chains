@@ -9,6 +9,8 @@ Initial search 26 November 2026. Targeted follow-up 13 December 2026. Repository
 3. At these same parameters, the first collapsing even period is exactly 78. An inequality checked on a 75-site open block proves a minimum exists for every even period through 76. [Finite-period cutoff and integer certificate](collapse-onset.md)
 4. In the inverse-square model with variable charge ratio, the finite-period critical charges form a strictly decreasing sequence. Every even period from four onward is the first collapsing period on a nonempty interval. The period-six critical charge has an explicit algebraic characterization, and the critical charges for periods 74, 76, 78 and 80 have certified enclosures of width $10^{-7}$. [Threshold theorem](collapse-ladder.md) · [Six-site threshold](six-site-threshold.md) · [Enclosures](charge-windows/README.md)
 
+5. At the critical ratio itself, the periodic energy attains its minimum for each fixed even period of at least four. The [previous draft](https://github.com/orcarider7/alternating-riesz-chains/blob/14c162e/finite-period-collapse.tex) left attainment open in general. The [new proof, §4.4](finite-period-collapse.pdf#page=5) treats four sites by a midpoint identity. For six or more sites it compares an interior configuration with the least possible limit along a collision sequence. A follow-up search using “alternating particle chains”, “critical charge”, “collapse”, “attainment” and “inverse-square” did not locate the same boundary comparison. This search cannot rule out an equivalent variational argument under different terminology.
+
 ## Closest results
 
 | Source | What is already present | Distinction relevant to these claims |

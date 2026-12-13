@@ -45,7 +45,9 @@ If any gap tends to infinity, the limiting energy is the sum of open energies of
 
 ### Periodic consequence
 
-For $N=2k+2$, the [largest-gap reduction](collapse-onset.md) applies for every $m\ge1$. Cut across a gap at least $L/N$ and orient the cell from a heavy to a light. Image terms outside the open cell are uniformly bounded, and the terminal light contributes positively by the pairing argument above. Thus nonnegativity of the heavy-ended $(N-1)$-site energy bounds the periodic energy below. A negative heavy-ended block can instead be compressed with the remaining light at fixed positive separation to force collapse. Period 2 is bounded below directly by the same cut. This proves the claimed first-period classification, including the upper endpoint of each charge interval. At $m=\mu_k$ the period $2k+2$ has finite infimum. Boundedness here does not settle whether that periodic infimum is attained.
+For $N=2k+2$, the [largest-gap reduction](collapse-onset.md) applies for every $m\ge1$. Cut across a gap at least $L/N$ and orient the cell from a heavy to a light. Image terms outside the open cell are uniformly bounded, and the terminal light contributes positively by the pairing argument above. Thus nonnegativity of the heavy-ended $(N-1)$-site energy bounds the periodic energy below. A negative heavy-ended block can instead be compressed with the remaining light at fixed positive separation to force collapse. Period 2 is bounded below directly by the same cut. This proves the claimed first-period classification, including the upper endpoint of each charge interval.
+
+The periodic energy also attains a finite minimum at $m=\mu_k$ for every period $2k+2$. For period four, the proof uses a midpoint identity. For periods of at least six, opening a critical zero-energy block gives an interior configuration below every boundary energy limit. [Manuscript, Section 4.4, pp. 5–6](finite-period-collapse.pdf#page=5)
 
 ### Attribution and checks
 

@@ -46,9 +46,11 @@ $$
 \mu_k<m\le\mu_{k-1}\qquad(k\ge1).
 $$
 
-Period two is always bounded below. At the exact threshold $\mu_k$, period $2k+2$ is still bounded below. Attainment of the periodic infimum at a critical ratio requires a separate argument. For $1\le m\le3+2\sqrt2$, no finite period collapses. [Threshold theorem and proof](collapse-ladder.md)
+Period two always has a finite minimum. For period $2k+2$, a finite minimum exists throughout $1\le m\le\mu_k$, including the exact threshold. For $1\le m\le3+2\sqrt2$, no finite period collapses. [Threshold theorem](collapse-ladder.md) · [Periodic attainment proof](finite-period-collapse.pdf)
 
 For a fixed block shape, the open energy is the quadratic $mC-m^2A-B$, where $C,A,B$ are the inverse-square distance sums for mixed, heavy-heavy and light-light pairs respectively. Dividing each same-charge interval into blocks of odd index length gives a strict finite-block lower bound at $m=3+2\sqrt2$. At each critical ratio, a finite zero-energy block can be extended by a distant light and heavy whose net energy increment is negative. This lowers the next threshold strictly. To obtain a finite zero at that next threshold, normalize the smallest gap of a minimizing sequence to one. Any gap that tends to infinity would split the block into shorter clusters with a strictly positive total energy, contradicting the zero limit. Finally, uniformly spaced open blocks have negative limiting energy per site whenever $m>3+2\sqrt2$, giving the limit of the decreasing sequence. [Dyadic bound](collapse-ladder.md#charge-dependence-and-the-limiting-threshold) · [Strict decrease and attainment of open-block zeros](collapse-ladder.md#strict-decrease-and-attainment)
+
+At a critical ratio for a period of at least six, the only way to approach a collision with bounded energy is to compress all but one site into a heavy-ended block. The lowest boundary energy places the remaining light at the antipode. Opening a zero-energy block by a small positive scale strictly lowers the periodic energy below that boundary value, so a minimum occurs in the interior. At period four the two lights bisect the arcs between the heavies, and every positive pair of arc lengths gives a minimum at the critical ratio. The second-round Codex review helped develop and check the general attainment proof. [Manuscript](finite-period-collapse.pdf) · [Review record](https://github.com/orcarider7/paper-replication-lab/blob/main/REVIEW.md)
 
 ### Four and six sites
 
@@ -59,7 +61,7 @@ For a fixed block shape, the open energy is the quadratic $mC-m^2A-B$, where $C,
   256u^2(3+u)(1+3u)-128(1+3u)(1-u)^3+9(1-u)^6=0.
   $$
 
-  The proof uses a stationary symmetric five-site block at the threshold and a convexity certificate valid for every five-site shape. Below $\mu_2$ the periodic minimum is attained. At $\mu_2$ the periodic infimum is finite. [Algebraic threshold and global certificate](six-site-threshold.md)
+  The proof uses a stationary symmetric five-site block at the threshold and a convexity certificate valid for every five-site shape. The periodic minimum is attained for $1\le m\le\mu_2$, including at the threshold. [Algebraic threshold and global certificate](six-site-threshold.md) · [Critical case, §4.4](finite-period-collapse.pdf#page=5)
 
 ## Why the cutoff is exactly 78 at charge ratio six
 

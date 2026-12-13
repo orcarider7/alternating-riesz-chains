@@ -6,7 +6,9 @@ $$
 7.44624222875 < m_* < 7.44624223510.
 $$
 
-The periodic energy attains a finite minimum for $1\le m<m_*$. It remains bounded below at $m=m_*$, and its infimum is $-\infty$ for $m>m_*$. The exact ratio is
+The periodic energy attains a finite minimum for $1\le m\le m_*$, including at the threshold. Its infimum is $-\infty$ for $m>m_*$. [Critical-ratio attainment proof, Section 4.4, pp. 5–6](finite-period-collapse.pdf#page=5)
+
+The exact ratio is
 
 $$
 m_* = \frac{16(1+3u_*)}{9(1-u_*)^3},
@@ -59,8 +61,10 @@ $$
 
 The convexity weights are the actual edge lengths divided by $x_j-x_i$. Multiply by each routed amount and sum. Every same-charge demand is served and the mixed loads equal the capacities, so $m^2H+L\le mR$ for every five-site block. Equality holds at the reference. Moreover, the path $(0,1,2,3,4)$ carries strictly positive flow. Equality in its strictly convex cube inequality forces all four ratios of reference gap to actual gap to agree. Thus every zero-energy open five-site block at the critical ratio is a translate and positive rescaling of the displayed configuration.
 
-## Below and above the threshold
+## Periodic energy across the threshold
 
 At $m=1$, each same-charge pair $(i,j)$ can be compared to the two shorter mixed edges $(i,j-1)$ and $(i+1,j)$. Both maps are injective, so averaging the corresponding bounds spends at most one unit of each mixed edge. For the span-two same-charge pairs, convexity gives the sharper bound $(a+b)^{-2}\le(a^{-2}+b^{-2})/8$ in terms of their two adjacent gaps $a,b$. Each adjacent edge belongs to at most two such pairs, and the longer same-charge pair uses only the span-three mixed edges. Consequently $S_5$ at $m=1$ is at least $3/4$ times the sum of the inverse squares of the four gaps. For fixed positions, $S_5/m=R-mH-L/m$ is concave in $m>0$. Interpolation between $1$ and $m_*$ gives a positive multiple of the same gap bound for each $1\le m<m_*$. The terminal-light comparison also controls its final adjacent gap since its nearest heavy contributes, after pairing with the preceding light, at least $(m-1)$ times the inverse square of that gap. At $m=1$, writing the final gap as $b$ and the previous gap as $a$, this pair contributes $b^{-2}-(a+b)^{-2}$. Together with the five-site control of $a^{-2}$ this diverges if $b\to0$. Hence the periodic energy diverges to $+\infty$ at the boundary of the fixed-length gap simplex for $1\le m<m_*$, which gives attainment by continuity and compactness.
+
+At $m=m_*$, opening a zero-energy five-site block gives an interior configuration below every boundary energy limit, so the periodic minimum is attained. [Manuscript, Section 4.4, pp. 5–6](finite-period-collapse.pdf#page=5)
 
 For $m>m_*$ use the same reference block. Its $F(m,u_*)$ is strictly decreasing for $m\ge m_*$ and is zero at $m_*$. Thus the block has negative energy and yields collapse by compression.
