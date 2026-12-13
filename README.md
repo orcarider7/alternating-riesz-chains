@@ -4,11 +4,11 @@
 
 Research manuscript · Yingbo Sun (orcarider7), maintainer
 
-**With alternating charges $+6,-1$ and inverse-square interactions, 78 is the smallest even number of sites per period that can collapse.** At any fixed positive cell length, the energy attains a finite minimum through 76 sites. At 78 sites a group of particles can move arbitrarily close together and drive the energy to $-\infty$. At that same cell size, the equally spaced configuration is still a strict local minimum up to translation.
+How many sites must an alternating inverse-square chain contain before compression can drive its energy to $-\infty$? A cluster brings like charges and intervening unlike charges close together. Their attractive and repulsive energies grow at the same rate, so both the charge ratio and the size of the cluster matter.
 
-The cutoff of 78 is one instance of a general rule. Increasing the charge ratio makes collapse possible in smaller cells. In the inverse-square model every even period from four onward is the first to collapse for some interval of charge ratios. The finite-period critical ratios decrease strictly from $8$ to $3+2\sqrt2$. Near charge ratio six, the first collapsing period decreases from 80 at $m=5.995$ to 78 at $m=6$ and 76 at $m=6.002$.
+**Every even period from four onward is the first to collapse for some interval of charge ratios.** The critical ratios decrease strictly from $8$ to $3+2\sqrt2$. At charge ratio six, the energy attains a finite minimum through 76 sites, and period 78 is the first where a compressed block drives it to $-\infty$. Equal spacing remains a strict local minimum modulo translation through period 94, with a negative Hessian direction first appearing at period 96. A local calculation at equal spacing can therefore miss an unbounded energy in the very same cell.
 
-[Reproduce the certificates](#reproducing-the-results) · [Literature and priority](PRIOR-ART.md) · [Citation information](CITATION.cff)
+[Full manuscript (PDF)](finite-period-collapse.pdf) · [LaTeX source](finite-period-collapse.tex) · [Reproduce the certificates](#reproducing-the-results) · [Literature and priority](PRIOR-ART.md) · [Citation information](CITATION.cff)
 
 中文摘要：在固定周期长度和反平方相互作用下，电荷交替为 $+6,-1$ 时，78 是能量可降到负无穷的最小偶数周期。每周期最多 76 个粒子时存在最低能量，78 个粒子时，扣除整体平移后，等距构型仍是严格局部极小值。只改变电荷大小之比，就可以让从 4 开始的任意偶数成为第一个可塌缩的周期。运行 `python check_collapse_onset.py` 和 `python check_charge_windows.py` 可以复核相关证书。
 
@@ -136,4 +136,4 @@ The optional flow generator uses SciPy. Run `python generate_flow.py alternative
 
 Yingbo Sun (orcarider7) maintains this research. OpenAI Codex contributed to the proofs, verification code and writing. [Fixed-ratio review record](collapse-onset.md#verification-and-credit) · [Variable-ratio review record](collapse-ladder.md#attribution-and-checks) · [Citation metadata](CITATION.cff)
 
-The earlier [fixed-ratio cutoff PDF](first-collapse.pdf) and [finite-threshold account PDF](finite-collapse-thresholds.pdf) record the original stages of the work. The [priority record](PRIOR-ART.md#search-record-and-limits) links to the dated releases and pinned source versions. [Companion replication studies](https://github.com/orcarider7/paper-replication-lab)
+The current [manuscript](finite-period-collapse.pdf) presents the finite-cell theorem, the local-stability calculation and the certificate method together with their literature context. The earlier [fixed-ratio cutoff PDF](first-collapse.pdf) and [finite-threshold account PDF](finite-collapse-thresholds.pdf) record the original stages, including the algebraic six-site threshold treated in a [separate proof note](six-site-threshold.md). The [priority record](PRIOR-ART.md#search-record-and-limits) links to the dated releases and pinned source versions. [Companion replication studies](https://github.com/orcarider7/paper-replication-lab)

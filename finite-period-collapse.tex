@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  pdftitle={Finite-period collapse thresholds for alternating inverse-square particle chains},
+  pdfauthor={Yingbo Sun (orcarider7)},
+  pdfkeywords={alternating Riesz chains, inverse-square interaction, finite-period collapse, local stability}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}{https://github.com/orcarider7/alternating-riesz-chains}
+\newcommand{\snapshot}{\repo/tree/8bbd9c582faa45c7d06a66bb1a6aedf77afb6f1a}
+
+\title{Finite-period collapse thresholds for alternating inverse-square particle chains}
+\author{Yingbo Sun (\href{https://github.com/orcarider7}{orcarider7})\\[3pt]\small Independent Researcher}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider ordered one-dimensional periodic chains with alternating charges \(m\ge1\) and
+\(-1\) and pair energy \(-q_iq_j/r^2\). At fixed positive cell length, collapse means that
+the energy is unbounded below. The first period that permits collapse can differ from
+the first period that destabilizes the equally spaced state. We reduce the collapse
+criterion for a cell of \(2k+2\) sites with \(k\ge1\) to the sign of the energy of an open,
+heavy-ended block of \(2k+1\) sites. The
+resulting critical charge ratios decrease strictly from \(8\) to \(3+2\sqrt{2}\).
+Each finite critical ratio is attained by a zero-energy open block. The strict ordering
+gives a nonempty charge interval on which each even cell size from four onward is
+the first to collapse. The energy attains a finite minimum below the critical ratio
+for a fixed cell size and remains bounded below at the critical ratio itself.
+At \(m=6\), an integer certificate on a \(75\)-site block and a rational
+\(77\)-site open block establish that the first collapsing period is \(78\).
+A Fourier calculation at \(m=6\) shows that equal spacing remains a strict local
+minimum up to translation at period \(78\), with the first negative second
+variation at period \(96\). Four rational enclosures locate the
+changes in the first collapsing period for charge ratios near six.
+\end{abstract}
+
+\noindent\textbf{Keywords}\quad Alternating particle chains, inverse-square interaction,
+energy minimization, finite-period collapse, charge thresholds, exact certificates
+
+\section{Introduction}
+
+Ground-state calculations for periodic particle chains vary the positions within
+a cell at a prescribed mean spacing. For an inverse-square attraction with no
+minimum separation, it is first necessary to ask whether that energy has a
+lower bound. Alternation makes this a collective problem. To bring two like
+charges together, one must also compress an intervening unlike charge, and its
+repulsive energy diverges on the same inverse-square scale. Whether the
+attraction dominates depends on the charge ratio and on how many particles fit
+in the compressed block. This raises a finite-cell question. At a fixed charge
+ratio, how many sites must a periodic cell contain before such a compression
+can drive its energy to negative infinity?
+
+We show that a single open-block energy criterion settles this question for
+every even period. The critical charge ratios decrease strictly to
+\(3+2\sqrt{2}\). As a result, every even cell size from four onward occurs as
+the first to collapse for a nonempty interval of ratios. The comparison with
+the Hessian at equal spacing separates two effects within the same model.
+At \(m=6\), period \(78\) already permits collapse, while the uniform
+configuration remains a strict local minimum modulo translation through
+period \(94\). Its first negative second variation is at period \(96\).
+The lower certificate at \(76\) controls every ordered configuration and the
+upper certificate at \(78\) is a single explicitly specified rational block.
+
+\subsection{Relation to previous work}
+
+B\'etermin, Kn\"upfer and Nolte introduced the ordered alternating-chain model
+used here and studied when equal spacing minimizes its energy~\cite{bkn2020}.
+For unequal magnitudes their Corollary~2.3 provides a sufficient
+crystallization condition, \(m+m^{-1}<8/\zeta(2)\) at exponent \(2\), where
+\(\zeta\) is the Riemann zeta function. They also observe that sufficiently
+large \(m\) destroys optimality for fixed period. The thresholds below
+quantify when that same unequal-charge model loses a global lower bound.
+Our open-block reduction uses a largest-gap cut to bound periodic image terms,
+and the finite-block comparison adapts the even--odd convexity argument of their
+Section~3.2 to unequal strengths.
+
+The equal-strength family in their Conjecture~2.7 has pair potentials
+\((-f,-f,f)\). A public draft gives a four-site Gaussian counterexample to that
+conjecture and obtains a neutral inverse-power bound~\cite{jiangdraft}.
+A subsequent Gaussian study gives a locally stable uniform state with a
+lower-energy six-site competitor~\cite{gaussianstability}. The inverse-square
+result here identifies when a singular, unequal-strength chain has energy
+unbounded below and computes when equal spacing separately loses local
+stability. In related lattice work, B\'etermin, Faulhuber and Kn\"upfer examine
+rock-salt optimality while varying lattice structures and periodic charge
+assignments~\cite{bfk2021}. Giuliani, Lebowitz and Lieb prove periodic
+ground states for a continuum sharp-interface spin model with prescribed
+magnetization~\cite{gll2009}. In the present model the gaps between individual
+particles can vary under a single fixed-length constraint and the two charge
+magnitudes can differ. The \href{\repo/blob/main/PRIOR-ART.md}{literature record}
+documents the search for an equivalent finite-period criterion.
+
+\section{Model and main theorem}\label{sec:model}
+
+Fix an even integer \(N\ge 2\) and \(L>0\). Let
+\[
+x_0<x_1<\cdots<x_{N-1}<x_0+L,\qquad x_{i+N}=x_i+L .
+\]
+Take \(q_{2j}=m\) and \(q_{2j+1}=-1\), where \(m\ge1\). Exchanging the two
+species, reversing both charge signs and rescaling both magnitudes reduces
+\(0<m<1\) to \(1/m\), up to a positive overall energy factor. The periodic
+energy per site is
+\begin{equation}\label{eq:periodic}
+E_{N,L}(X;m)=-\frac1N\sum_{i=0}^{N-1}
+  \sum_{\substack{j\in\mathbb Z\\ j\ne i}}\frac{q_iq_j}{(x_j-x_i)^2}.
+\end{equation}
+The sum counts pairs in both directions and converges absolutely.
+Scaling all positions and the cell length by a factor \(a>0\) multiplies
+the energy by \(a^{-2}\). Thus the presence of collapse at fixed \(N,m\)
+is independent of \(L>0\).
+
+For an open block with \(n\) sites, set
+\begin{equation}\label{eq:open}
+S_n(x;m)=-\sum_{0\le i<j<n}\frac{q_iq_j}{(x_j-x_i)^2}.
+\end{equation}
+A heavy-ended block begins and ends with charge \(m\). For \(k\ge1\) define
+\[
+\mu_k=\inf\{m\ge1:S_{2k+1}(x;m)<0
+                  \text{ for some ordered heavy-ended block }x\},
+\qquad \mu_0=+\infty .
+\]
+
+\begin{samepage}
+\begin{theorem}\label{thm:main}
+The critical ratios satisfy
+\[
+8=\mu_1>\mu_2>\mu_3>\cdots\ \longrightarrow\ m_*:=3+2\sqrt2 .
+\]
+For any \(k\ge1\), every heavy-ended block of \(2k+1\) sites has positive energy
+for \(1\le m<\mu_k\). At \(m=\mu_k\) all such blocks have nonnegative energy
+and at least one finite block attains zero. For \(m>\mu_k\) a block has negative
+energy.
+
+For every \(L>0\), the periodic energy at \(N=2k+2\) is unbounded below exactly
+when \(m>\mu_k\). It attains a finite minimum if \(1\le m<\mu_k\) and has a
+finite infimum if \(m=\mu_k\). For \(N=2\) a finite minimum exists for every
+\(m\ge1\). Consequently no finite period collapses at \(1\le m\le m_*\).
+At larger ratios the first collapsing period is \(2k+2\) exactly when
+\[
+\mu_k<m\le\mu_{k-1}.
+\]
+\end{theorem}
+\end{samepage}
+
+Here the first collapsing period is the smallest even cell population whose
+fixed-length energy has infimum \(-\infty\). The upper endpoint of its charge
+interval is included because the preceding even period is still bounded below
+at its own critical ratio.
+
+\section{Reduction to a finite block}\label{sec:reduction}
+
+For any alternating open block, a light endpoint has positive interaction
+energy with the rest of the block whenever there is another site. Starting at
+that endpoint and moving inward, pair each other light with the preceding
+heavy. At distances \(r<s\), the paired contribution is
+\(m/r^2-1/s^2>0\). Any unpaired heavy contributes positively. Deleting all
+light endpoints from a nonsingleton block that has one lowers the open energy
+and leaves a heavy-ended block or a single heavy site of energy zero.
+
+In a periodic cell, cut across a largest cyclic gap \(g\ge L/N\). Orient the
+sites so the first is heavy and the last is light. Reindexing and reflection
+preserve the periodic energy. The resulting representation gives
+\(E_{N,L}=2S_N/N+R\). For each \(j\ge1\), the distance to a site in either
+cell \(j\) periods away is at least \((j-1)L+g\). Therefore
+\begin{equation}\label{eq:tail}
+|R|\le 2Nm^2\sum_{j=1}^{\infty}\big((j-1)L+L/N\big)^{-2}.
+\end{equation}
+The bound is uniform over ordered configurations. Removing the final light
+gives \(S_N\ge S_{N-1}\), so nonnegative energy on all heavy-ended blocks
+of \(N-1\) sites implies a finite lower bound for the periodic cell. For \(N=2\),
+the bound \(S_2=m/(x_1-x_0)^2\) also gives divergence as the uncut gap tends to
+zero. Since the cut gap is bounded away from zero, the gap simplex yields a
+minimizer.
+
+Conversely, suppose a heavy-ended ordered block \(y\) of \(N-1\) sites has
+\(S_{N-1}(y;m)<0\). Translate so \(y_0=0\), compress the block to \(\delta y\)
+and keep the remaining light at \(L/2\). For \(0<\delta<L/(4y_{N-2})\),
+the compressed block lies in \([0,L/4)\). The closing gap is \(L/2\),
+and every site in the block remains at least \(L/4\) from the terminal
+light. These separations and~\eqref{eq:tail} bound all interaction terms
+outside the compressed block. The block contributes
+\(2S_{N-1}(y;m)/(N\delta^2)\), so the periodic energy tends to \(-\infty\).
+
+\section{The sequence of critical ratios}\label{sec:sequence}
+
+\subsection{Convexity and the limiting ratio}
+
+Write \(S=mC-m^2A-B\) for a fixed block shape, where \(C,A,B\) sum the inverse
+squares of the distances over mixed, heavy-heavy and light-light pairs,
+respectively. For an even index separation, write \(j-i=2^a o\) with \(o\)
+odd and \(a\ge1\). Subdivide \([x_i,x_j]\) into \(2^a\) consecutive
+intervals of index length \(o\). Jensen's inequality for \(r^{-2}\) gives
+\[
+ (x_j-x_i)^{-2}\le 2^{-3a}
+ \sum_{b=0}^{2^a-1}
+ \big(x_{i+(b+1)o}-x_{i+bo}\big)^{-2}.
+\]
+At fixed \(a,o\), a given piece of index length \(o\) can occur at offsets
+\(bo\) from the parent start. There are at most \(2^{a-1}\) such offsets of
+each parity, and every parent and its endpoint have matching parities.
+Since \(o\) is fixed by the length of the piece, summing gives, for \(n\ge2\)
+and \(J=\lfloor\log_2(n-1)\rfloor\),
+\begin{equation}\label{eq:dyadic}
+m^2A+B\le (m^2+1)\sum_{a=1}^J 2^{-2a-1} C
+       =\frac{m^2+1}{6}(1-4^{-J})C.
+\end{equation}
+The formula also holds when \(J=0\). The coefficient of \(C\) in the resulting
+lower bound for \(S\) is strictly positive on \([1,m_*]\), since
+\(m_*+m_*^{-1}=6\). For fixed \(n\) it remains positive on an interval beyond
+\(m_*\). As \(C>0\), this proves \(\mu_k>m_*\) for every finite \(k\).
+
+In a heavy-ended block with \(k\ge1\), \(A>0\). Each shape has negative energy
+for sufficiently large \(m\), and its energy is positive at \(m=1\).
+The quadratic \(mC-m^2A-B\) therefore has a unique root above 1 and changes
+sign from positive to negative there. The infimum of these roots is \(\mu_k\).
+This proves finiteness of \(\mu_k\) and the three sign assertions in
+Theorem~\ref{thm:main}, except for attainment at the critical ratio.
+
+For unit-spaced open blocks, at each fixed odd index distance the number of
+mixed pairs per site tends to 1 as the block length tends to infinity.
+At each fixed even index distance, each same-parity count per site tends to
+\(1/2\). The absolute contribution at index distance \(d\) is bounded by
+\(m^2/d^2\), so dominated convergence yields
+\[
+\lim_{k\to\infty}\frac{S_{2k+1}(0,1,\ldots,2k;m)}{2k+1}
+  =m\sum_{\substack{d\ge1\\ d\text{ odd}}}d^{-2}
+   -\frac{m^2+1}{2}\sum_{\substack{d\ge1\\ d\text{ even}}}d^{-2}
+  =\frac{\pi^2}{48}(6m-m^2-1).
+\]
+For \(m>m_*\) this limit is negative, so \(\mu_k<m\) for every sufficiently
+large \(k\). Together with the preceding lower bound this proves convergence
+to \(m_*\).
+
+\subsection{Strict decrease and critical attainment}
+
+At three sites with gaps \(a,b>0\),
+\(S_3=m(a^{-2}+b^{-2})-m^2(a+b)^{-2}\). The sharp inequality
+\(a^{-2}+b^{-2}\ge8(a+b)^{-2}\) follows from convexity and is an equality
+at \(a=b\). This gives \(\mu_1=8\) and critical attainment.
+
+Inductively, assume the thresholds through \(k\) are strictly ordered and
+that a finite shape attains zero at \(m=\mu_k\). It has total charge
+\(Q=(k+1)m-k>1\). Keep its coordinates fixed and append a light at \(R\)
+and a heavy at \(cR\) with \(c>1\). Taylor expansion of the new pair terms
+at large \(R\) gives the energy increment
+\begin{equation}\label{eq:increment}
+R^{-2}\left[Q-\frac{mQ}{c^2}+\frac{m}{(c-1)^2}\right]+O(R^{-3}).
+\end{equation}
+Take \(c=Q^{1/3}/(Q^{1/3}-1)\). The bracket equals
+\(Q-m(Q^{1/3}-1)^3\) and is negative when
+\(Q>(1-m^{-1/3})^{-3}\). At \(k=1\), \(m=8\) and \(Q=15>8\).
+At \(k\ge2\), \(m>m_*>27/5>343/64\), so
+\((1-m^{-1/3})^{-3}<(7/3)^3<14\), while \(Q\ge3m-2>14\).
+For a large finite \(R\) the extended block has negative energy at \(\mu_k\).
+Continuity at that fixed shape yields negative energy at some smaller ratio,
+proving \(\mu_{k+1}<\mu_k\).
+
+To prove attainment at \(m=\mu_{k+1}\), take \(2k+3\)-site shapes with roots
+tending to \(m\). Normalize each shape to have smallest gap 1 and fix the
+index of one such gap along a subsequence. Passing to a further subsequence,
+all gaps converge in \([1,+\infty]\). All inverse squares of pair distances
+in the sequence are at most 1. Evaluating the energy at \(m\) rather than at
+the shape's root thus changes it by an amount tending uniformly to zero.
+If any gap diverges, the energy limit is the sum over the proper contiguous
+clusters separated by divergent gaps. Pair terms across these gaps vanish.
+Singleton clusters have zero energy. Every nonsingleton cluster has
+positive energy at \(m\). Indeed, deleting
+light endpoints makes a strictly positive energy difference if there are any,
+and a heavy-ended core of length \(2j+1\ge3\) has positive energy because
+\(j\le k\) and \(m<\mu_k\le\mu_j\). A singleton core has zero energy.
+The fixed smallest gap lies in a nonsingleton cluster, so the limiting sum
+would be positive. The energies instead tend to zero. Hence all gaps have
+finite limits, giving a strictly ordered critical block of zero energy.
+
+\subsection{Periodic minimizers away from the critical ratio}
+
+The reduction in Section~\ref{sec:reduction} and the sign criterion give
+the periodic collapse threshold and the first-period intervals. It remains
+to prove subcritical attainment. For the even open block across a largest
+gap and \(N=2k+2\), endpoint pairing gives \(S_N(x;\mu_k)\ge0\).
+Equation~\eqref{eq:dyadic} gives \(S_N(x;1)\ge(2/3)C\) for the same shape.
+Since \(S_N\) is concave in \(m\),
+\[
+ S_N(x;m)\ge\frac{\mu_k-m}{\mu_k-1}\frac{2}{3} C
+ \qquad(1\le m<\mu_k).
+\]
+The mixed sum \(C\) includes every interior adjacent pair. If a cyclic gap
+vanishes, a vanishing gap must be internal after the largest-gap cut. The
+last inequality and~\eqref{eq:tail} then force \(E_{N,L}\) to tend to
+\(+\infty\). Continuity in the interior of the fixed-length gap simplex
+and compactness of its closure give attainment, modulo translations.
+At the critical ratio, \(S_N(x;\mu_k)\ge0\) and~\eqref{eq:tail} give a
+uniform periodic lower bound. The argument leaves the general question of
+periodic attainment at the critical ratios open.
+
+\section{Certified periods near charge ratio six}\label{sec:example}
+
+Theorem~\ref{thm:main} is analytic. The example and the enclosures in this
+section use finite certificates verified with exact integer arithmetic.
+
+\begin{corollary}\label{cor:78}
+For \(m=6\), the first collapsing period is \(78\). At fixed \(L>0\) the
+periodic energy attains a finite minimum for every even period through \(76\)
+and is unbounded below for every even period from \(78\) onward.
+\end{corollary}
+
+The lower and upper tests use exact integer arithmetic.
+For the \(75\)-site open block, the flow certificate in Appendix~\ref{app:flow}
+bounds the same-charge attraction by \(\rho<1\) times the mixed-charge
+repulsion. Its exact capacity fraction is
+\[
+\rho=\frac{228876486320393532885019483}{228881835937500000000000000}.
+\]
+Consequently every such shape has strictly positive energy at \(m=6\).
+Critical attainment from Theorem~\ref{thm:main} implies \(6<\mu_{37}\).
+
+For a \(77\)-site witness set \(t_j=(j-38)/38\) for \(0\le j\le76\).
+At even \(j\) let \(y_j=2t_j+t_j^5\), and at odd \(j\) use the midpoint
+of the adjacent even sites. The coordinates are strictly increasing and
+\(z_j=Dy_j\) are integers for \(D=2\cdot38^5\). For the charges \(6,-1\),
+signed floor division gives
+\begin{equation}\label{eq:witness}
+10^6 S_{77}(y;6)
+ \le -\sum_{0\le i<j\le76}
+ \left\lfloor\frac{10^6D^2q_iq_j}{(z_j-z_i)^2}\right\rfloor
+ = -36\,340\,297 <0 .
+\end{equation}
+The identity \(-\lfloor u\rfloor=\lceil -u\rceil\ge -u\) gives the
+upper bound for every signed rational \(u\). Negative energy at this fixed
+shape persists slightly below \(6\)
+by continuity. Thus \(\mu_{38}<6<\mu_{37}\), proving the corollary.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational enclosures of the critical charge ratios near six.
+The printed decimals are rational endpoints. Each critical ratio lies
+strictly between its two endpoints.}\label{tab:windows}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Period \(N\) & Open sites & Lower endpoint & Upper endpoint\\
+\midrule
+74 & 73 & 6.0049142 & 6.0049143\\
+76 & 75 & 6.0004364 & 6.0004365\\
+78 & 77 & 5.9961805 & 5.9961806\\
+80 & 79 & 5.9921303 & 5.9921304\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The same two tests give the four enclosures in Table~\ref{tab:windows}.
+At each lower endpoint, a rational-charge version of the flow inequalities
+gives \(\rho<1\) uniformly over every ordered shape, so critical attainment
+forces strict inequality between the lower endpoint and the critical ratio.
+At each upper endpoint, the reference integers for its certificate, divided by
+their stored coordinate scale, give a witness. Signed floor division as
+in~\eqref{eq:witness} proves that its open energy is strictly negative.
+The reference shapes were located numerically, with reflection symmetry
+imposed during that search. The lower bound is valid for asymmetric shapes as
+well, and the final sign checks only use integers. Theorem~\ref{thm:main} then
+gives first collapsing periods \(80,78,76\) at ratios \(5.995,6,6.002\),
+respectively.
+
+\section{Local stability at the first collapsing period}\label{sec:local}
+
+\begin{proposition}\label{prop:hessian}
+For even \(N\ge4\) set
+\[
+u_N=\frac2N\left(1-\frac2N\right),\qquad H_N=6+8u_N+2u_N^2 .
+\]
+The Hessian of the equally spaced state is positive semidefinite exactly
+when \(m+m^{-1}\le H_N\). Strict inequality gives a strict local minimum
+modulo common translation. At \(m=6\) this strict inequality holds at
+\(N=78\), and the first even period with a negative Hessian direction is \(96\).
+\end{proposition}
+
+\begin{proof}
+Write \(h=L/N\). In a neighborhood of the equally spaced state, all cyclic
+gaps exceed \(h/2\), so \(\lvert x_{j+\ell}-x_j\rvert\ge \lvert\ell\rvert h/2\).
+For any fixed \(N\)-periodic displacement direction \(v\), the first and
+second directional derivatives of the summands are bounded uniformly by
+constant multiples of \(\lvert\ell\rvert^{-3}\) and \(\lvert\ell\rvert^{-4}\),
+respectively. This permits termwise differentiation. At equal spacing
+the first derivatives from neighbors at equal distances on opposite sides
+cancel. The second variation is
+\[
+-\frac6{Nh^4}\sum_{j=0}^{N-1}\sum_{\ell\ne0}
+     \frac{q_jq_{j+\ell}}{\ell^4}(v_{j+\ell}-v_j)^2 .
+\]
+The coefficients are invariant under a two-site shift. In the complexified
+Fourier block \(v_j=a e^{\mathrm i\theta j}\) on even sites and
+\(v_j=b e^{\mathrm i\theta j}\) on odd sites, use
+\(\theta=2\pi l/N\). Replacing \((a,b,\theta)\) by \((a,-b,\theta+\pi)\)
+leaves the displacement unchanged, since \(e^{\mathrm i\pi j}=(-1)^j\).
+Complex conjugation changes the sign of \(\theta\) and preserves the
+quadratic form because its coefficients are real. Reducing the frequency
+modulo \(\pi\) and then taking its nonnegative representative gives
+\(t=\theta/\pi=2l/N\) with \(0\le l\le\lfloor N/4\rfloor\).
+Let \(O=\sum_{\ell\ge1,\ \ell\ {\rm odd}}\ell^{-4}=\pi^4/96\) and let \(e,d\)
+be the respective even and odd sums of
+\((1-\cos(\ell\theta))/\ell^4\), divided by \(O\).
+After removing a common positive factor, the block matrix is
+\[
+M(t)=\begin{pmatrix}m-m^2e&-m(1-d)\\-m(1-d)&m-e\end{pmatrix}.
+\]
+Integrating the cosine series for \((z-\pi)^2\) twice gives
+\[
+F(z)=\sum_{\ell\ge1}\frac{1-\cos(\ell z)}{\ell^4}
+     =\frac{\pi^2 z^2}{12}-\frac{\pi z^3}{12}+\frac{z^4}{48}
+     \qquad(0\le z\le2\pi).
+\]
+The even sum is \(F(2\theta)/16\), and the odd sum is the difference from
+\(F(\theta)\). Hence with \(u=t(1-t)\),
+\(e=2u^2\), \(d=2t^2(3-2t)\), and
+\(d(2-d)=4u^2(3+4u)\). It follows that
+\[
+\frac{\det M(t)}{m^2}=e\big[6+8u+2u^2-(m+m^{-1})\big].
+\]
+The second diagonal entry is positive because \(m\ge1\) and \(e\le1/8\).
+At \(t=0\) the eigenvalues are \(0\) and \(2m\); the zero is the common
+translation. For \(N=2\) this is the only block. For positive \(t\) the
+bracket is increasing in \(t\in[0,1/2]\), so its sign at \(t=2/N\)
+determines semidefiniteness. At equality an extra zero mode leaves
+higher-order stability undecided. Under strict inequality the Hessian is
+positive definite on the translation-free subspace. Conversely a negative
+eigenvalue yields a decreasing perturbation that preserves strict ordering.
+
+At \(m=6\), the threshold is compared with \(37/6\). The exact differences at
+\(N=78,94,96\), respectively, are
+\[
+\frac{159397}{4626882},\qquad
+\frac{23183}{29278086},\qquad
+-\frac{7007}{2654208}.
+\]
+Since \(H_N\) decreases as the even period increases, these signs establish
+the claim.
+\end{proof}
+
+At \(m=6,N=78\) the equal-spacing state is therefore stable under all
+sufficiently small displacements after removing common translation. At the
+same charge ratio, period and density, the compressed block from
+Section~\ref{sec:example} makes the energy arbitrarily negative.
+
+\section{Discussion}
+
+The fixed-period threshold separates the existence of a finite lower bound
+from loss of that bound at a singular boundary of configuration space.
+The block construction identifies the mechanism. Its internal interaction
+scales as the inverse square of the block diameter as that diameter vanishes,
+while interactions with the remaining particles and images stay bounded.
+Changing the positive mean spacing rescales all energies together. The minimum
+cell size required for this mechanism is therefore a function of the charge
+ratio alone.
+
+The interval from period \(78\) through period \(94\) at \(m=6\) shows why a
+local stability test can miss collapse. In each of these cells, sufficiently
+small displacements of the uniform state raise its energy after common
+translation is removed. In that same cell, compressing the certified block
+gives arbitrarily negative energy at the same density. A Hessian near the uniform
+configuration tests only the former behaviour. The open-block comparison tests
+boundedness over the full cell configuration space.
+
+The setting is a classical potential-energy problem without a minimum gap.
+The threshold concerns a fixed finite cell. Thermodynamic stability in the
+sense of Ruelle concerns a lower bound per particle uniform in particle
+number~\cite{ruelle1970}. A positive minimum gap excludes the compression
+sequences used here and gives a different optimization problem. The theorem
+leaves two questions about the singular model open. One is the geometry of
+subcritical minimizers at ratios above \(3+2\sqrt{2}\). The other is whether
+the periodic infimum is attained at a general finite critical ratio, where
+the open block does attain zero.
+
+\appendix
+\section{Integer certificates for arbitrary ordered positions}\label{app:flow}
+
+The lower bounds use the following inequality. For a heavy-ended block choose
+strictly increasing integer reference coordinates \(B_0,\ldots,B_{n-1}\).
+For \(u<v\) write \(P(u,v)=(B_v-B_u)^3/(x_v-x_u)^2\) and set \(P(u,u)=0\).
+For \(s<u<v\), the slope on the full interval is the average of the two
+positive subinterval slopes weighted by their lengths. Applying convexity
+of \(z^3\) to that average and multiplying by the full length gives
+\[
+P(s,v)-P(s,u)\le P(u,v)\qquad(s\le u<v).
+\]
+The inequality is an equality when \(s=u\) by the definition of \(P(u,u)\).
+Take nonnegative integer weights \(f_{suv}\) on arcs \(u\to v\), where
+\(s\le u<v\) and \(v-u\) is odd. Let \(b_{sv}\) denote net incoming balance
+at \(v\) for label \(s\), and let \(F_{uv}=\sum_s f_{suv}\).
+Multiplying by \(f_{suv}\) and summing over arcs yields
+\[
+\sum_{s<v}b_{sv}P(s,v)\le \sum_{u<v}F_{uv}P(u,v).
+\]
+For a positive integer \(K\), demand and capacity checks are
+\begin{align*}
+b_{sv}(B_v-B_s)^3 &\ge K q_sq_v &&(v-s>0\text{ even}),\\
+b_{sv} &\ge0 &&(v-s\text{ odd}),\\
+F_{uv}(B_v-B_u)^3 &\le \rho K m &&(v-u\text{ odd}).
+\end{align*}
+Together these imply \(m^2A+B\le\rho m C\) for every ordered physical
+configuration \(x\). At rational \(m=p/d\), multiply each demand and capacity
+inequality by its appropriate power of \(d\) to check it using integers.
+Checking \(\rho<1\) therefore proves strict positivity of the open energy
+without dependence on the numerical optimizer.
+
+The ratio-six certificate uses \(K=10^{13}(10^6)^3\). Its checker verifies
+1,369 same-charge demands and 1,406 mixed-charge capacities from 4,078 nonzero
+records. It also constructs the 77-site rational witness directly from the
+formula in Section~\ref{sec:example}. For Table~\ref{tab:windows}, the
+compressed files give the reference integers, scales, flows and rational
+charge endpoints. The numerical search supplies candidate references and
+does not certify either sign.
+
+\section*{Statements and Declarations}
+
+\paragraph{Data availability.}
+The \href{\snapshot}{versioned public repository} provides the flow
+\texttt{flow-75.json}, the four rational-charge certificates under
+\texttt{charge-windows/}, and the construction of the rational witness in
+Section~\ref{sec:example}. No external dataset is needed.
+
+\paragraph{Code availability.}
+Run the following commands from the repository root.
+\begin{quote}
+\ttfamily
+python check\_collapse\_onset.py\\
+python check\_charge\_windows.py
+\end{quote}
+The scripts use only the Python standard library. The
+\nolinkurl{check_finite_cells.py} script independently checks the Fourier
+threshold formula and the signs at periods \(94\) and \(96\).
+
+\paragraph{Funding.}
+No specific funding was received for this study.
+
+\paragraph{Competing interests.}
+The author declares no relevant financial or non-financial competing interests.
+
+\paragraph{Use of generative AI.}
+OpenAI Codex assisted with deriving and checking arguments, developing the
+integer certificates and verification code, and drafting the manuscript.
+Additional model-assisted checks concerned the threshold proof, the analytic
+reductions, and the exact computations. The
+\href{\repo/blob/8bbd9c582faa45c7d06a66bb1a6aedf77afb6f1a/collapse-ladder.md\#attribution-and-checks}{research record}
+documents the tools and their roles. The calculations can be verified using
+the explicit arguments, certificate inputs and scripts cited above.
+
+
+\begin{thebibliography}{9}
+
+\bibitem{bkn2020}
+L.~B\'etermin, H.~Kn\"upfer, and F.~Nolte,
+Note on crystallization for alternating particle chains.
+\emph{J. Stat. Phys.} \textbf{181}, 803--815 (2020).
+\href{https://doi.org/10.1007/s10955-020-02603-2}{doi:10.1007/s10955-020-02603-2}.
+
+\bibitem{jiangdraft}
+G.~Jiang (corresponding author),
+A Gaussian counterexample and a Riesz bound for alternating particle chains.
+Public research draft (2026), with Codex credited in the manuscript.
+\href{https://raw.githubusercontent.com/xiujiang4/alternating-particle-chains/a48fe4c2623a29dd45edd227410a07baba400250/en/paper.tex}{Versioned source}.
+
+\bibitem{gaussianstability}
+\texttt{gamehhh7}, Add a follow-up note on the Gaussian stability threshold.
+Public research note in pull request 4, xiujiang4/alternating-particle-chains (2026).
+\href{https://github.com/xiujiang4/alternating-particle-chains/pull/4}{Study and discussion}.
+
+\bibitem{bfk2021}
+L.~B\'etermin, M.~Faulhuber, and H.~Kn\"upfer,
+On the optimality of the rock-salt structure among lattices with charge distributions.
+\emph{Math. Models Methods Appl. Sci.} \textbf{31}, 293--325 (2021).
+\href{https://doi.org/10.1142/S021820252150007X}{doi:10.1142/S021820252150007X}.
+
+\bibitem{gll2009}
+A.~Giuliani, J.~L.~Lebowitz, and E.~H.~Lieb,
+Modulated phases of a one-dimensional sharp interface model in a magnetic field.
+\href{https://doi.org/10.1103/PhysRevB.80.134420}{\emph{Phys. Rev. B} \textbf{80}, 134420 (2009)}.
+
+\bibitem{ruelle1970}
+D.~Ruelle, Superstable interactions in classical statistical mechanics.
+\emph{Commun. Math. Phys.} \textbf{18}, 127--159 (1970).
+\href{https://doi.org/10.1007/BF01646091}{doi:10.1007/BF01646091}.
+
+\end{thebibliography}
+\end{document}
