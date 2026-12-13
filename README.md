@@ -2,15 +2,17 @@
 
 <a name="the-sharp-charge-ratio-threshold-for-alternating-riesz-chains"></a>
 
-Research manuscript · Yingbo Sun (orcarider7), maintainer
+**Yingbo Sun** ([orcarider7](https://github.com/orcarider7)) · [Preprint v0.4.0](https://github.com/orcarider7/alternating-riesz-chains/tree/v0.4.0) · 13 December 2026
 
 How many sites must an alternating inverse-square chain contain before compression can drive its energy to $-\infty$? A cluster brings like charges and intervening unlike charges close together. Their attractive and repulsive energies grow at the same rate, so both the charge ratio and the size of the cluster matter.
 
 **Every even period from four onward is the first to collapse for some interval of charge ratios.** The critical ratios decrease strictly from $8$ to $3+2\sqrt2$. At charge ratio six, the energy attains a finite minimum through 76 sites, and period 78 is the first where a compressed block drives it to $-\infty$. Equal spacing remains a strict local minimum modulo translation through period 94, with a negative Hessian direction first appearing at period 96. A local calculation at equal spacing can therefore miss an unbounded energy in the very same cell.
 
+**Six is the smallest even period where both effects can coexist.** At charge ratio $m=7.5$, every sufficiently small change of the equal gaps raises the energy, yet compressing five sites can drive the energy of the same six-site cell to $-\infty$. The coexistence interval is open at both ends. At the upper endpoint the second variation vanishes in a nontranslation direction and a cubic term makes equal spacing a saddle. [Proof, §§6.1–6.2](finite-period-collapse.pdf#page=9) · [Two thresholds explained](six-site-threshold.md#local-stability-and-the-cubic-test) · [Exact check](check_six_site_endpoint.py)
+
 [Full manuscript (PDF)](finite-period-collapse.pdf) · [LaTeX source](finite-period-collapse.tex) · [Reproduce the certificates](#reproducing-the-results) · [Literature and priority](PRIOR-ART.md) · [Citation information](CITATION.cff)
 
-中文摘要：在固定周期长度和反平方相互作用下，电荷交替为 $+6,-1$ 时，78 是能量可降到负无穷的最小偶数周期。每周期最多 76 个粒子时存在最低能量，78 个粒子时，扣除整体平移后，等距构型仍是严格局部极小值。只改变电荷大小之比，就可以让从 4 开始的任意偶数成为第一个可塌缩的周期。运行 `python check_collapse_onset.py` 和 `python check_charge_windows.py` 可以复核相关证书。
+**中文摘要**　在反平方相互作用下，六点是能同时出现等距排列严格局部极小和全局能量无下界的最小偶数周期。六点周期的两个临界电荷比分别约为 7.44624223 和 7.74746880。前者仍存在全局最小值，后者的等距排列已是鞍点。固定周期长度，当电荷交替为 $+6,-1$ 时，78 是能量可降到负无穷的最小偶数周期。每周期最多 76 个粒子时存在最低能量，78 个粒子时，扣除整体平移后，等距构型仍是严格局部极小值。只改变电荷大小之比，就可以让从 4 开始的任意偶数成为第一个可塌缩的周期。运行 `python check_collapse_onset.py` 和 `python check_charge_windows.py` 可以复核相关证书。
 
 ## Model and theorem
 
@@ -50,7 +52,7 @@ Period two always has a finite minimum. For period $2k+2$, a finite minimum exis
 
 For a fixed block shape, the open energy is the quadratic $mC-m^2A-B$, where $C,A,B$ are the inverse-square distance sums for mixed, heavy-heavy and light-light pairs respectively. Dividing each same-charge interval into blocks of odd index length gives a strict finite-block lower bound at $m=3+2\sqrt2$. At each critical ratio, a finite zero-energy block can be extended by a distant light and heavy whose net energy increment is negative. This lowers the next threshold strictly. To obtain a finite zero at that next threshold, normalize the smallest gap of a minimizing sequence to one. Any gap that tends to infinity would split the block into shorter clusters with a strictly positive total energy, contradicting the zero limit. Finally, uniformly spaced open blocks have negative limiting energy per site whenever $m>3+2\sqrt2$, giving the limit of the decreasing sequence. [Dyadic bound](collapse-ladder.md#charge-dependence-and-the-limiting-threshold) · [Strict decrease and attainment of open-block zeros](collapse-ladder.md#strict-decrease-and-attainment)
 
-At a critical ratio for a period of at least six, the only way to approach a collision with bounded energy is to compress all but one site into a heavy-ended block. The lowest boundary energy places the remaining light at the antipode. Opening a zero-energy block by a small positive scale strictly lowers the periodic energy below that boundary value, so a minimum occurs in the interior. At period four the two lights bisect the arcs between the heavies, and every positive pair of arc lengths gives a minimum at the critical ratio. The second-round Codex review helped develop and check the general attainment proof. [Manuscript](finite-period-collapse.pdf) · [Review record](https://github.com/orcarider7/paper-replication-lab/blob/main/REVIEW.md)
+At a critical ratio for a period of at least six, the only way to approach a collision with bounded energy is to compress all but one site into a heavy-ended block. The lowest boundary energy places the remaining light at the antipode. Opening a zero-energy block by a small positive scale strictly lowers the periodic energy below that boundary value, so a minimum occurs in the interior. At period four the two lights bisect the arcs between the heavies, and every positive pair of arc lengths gives a minimum at the critical ratio. [Manuscript](finite-period-collapse.pdf) · [Review record](https://github.com/orcarider7/paper-replication-lab/blob/main/REVIEW.md)
 
 ### Four and six sites
 
@@ -86,7 +88,7 @@ $$
 m+m^{-1}\le H_N,\qquad H_N=6+8u_N+2u_N^2.
 $$
 
-Strict inequality gives a strict local minimum modulo translation. Above the bound there is a negative second variation. At equality an additional zero direction leaves the local question open at quadratic order. At $m=6$, the inequality is strict at 78 and the first negative second variation occurs at 96. Thus a chain at period 78 can resist every sufficiently small displacement of the equally spaced state even though a compressed block gives arbitrarily low energy at the same period and density. [Fourier derivation and exact checks](inverse-square.md#the-uniform-chain-hessian)
+Strict inequality gives a strict local minimum modulo translation. Above the bound there is a negative second variation. At equality an additional zero direction requires a separate test. For six sites this occurs at $m_{\rm H}=(319+20\sqrt{238})/81$. The cubic test gives a saddle at equality, so collapse and strict local minimality coexist exactly for $\mu_2<m<m_{\rm H}$. The calculation leaves the Hessian endpoints for larger periods open. At $m=6$, the inequality is strict at 78 and the first negative second variation occurs at 96. Thus a chain at period 78 can resist every sufficiently small displacement of the equally spaced state even though a compressed block gives arbitrarily low energy at the same period and density. [Fourier derivation and exact checks](inverse-square.md#the-uniform-chain-hessian)
 
 ## Collapse beyond the threshold
 
@@ -117,12 +119,13 @@ Bétermin, Knüpfer and Nolte's Corollary 2.3 proves crystallization under the s
 
 ## Reproducing the results
 
-Run these commands from the repository root with Python 3. The verification scripts use the standard library.
+Run these commands from the repository root with Python 3.9 or later. The verification scripts use the standard library.
 
 ```sh
 python check_collapse_onset.py
 python check_charge_windows.py
 python check_six_site.py
+python check_six_site_endpoint.py
 python check_finite_cells.py
 python verify.py
 ```
@@ -130,12 +133,19 @@ python verify.py
 - `check_collapse_onset.py` checks 4,078 integer flow records and the negative 77-site witness for the cutoff at 78. [Proof and verifier](collapse-onset.md#verification-and-credit)
 - `check_charge_windows.py` checks both rational endpoints of all four charge enclosures using the compressed JSON data. [Endpoint data and method](charge-windows/README.md#reproducing-the-bounds)
 - `check_six_site.py` verifies the rational enclosure for $\mu_2$ from the polynomial. The derivation and the proof of the universal lower bound are given separately. [Six-site proof](six-site-threshold.md)
+- `check_six_site_endpoint.py` checks the negative five-site block at $m=15/2$, the Hessian margins at periods six and eight, and all 15 unordered pairs at the six-site Hessian threshold. The sign of the third derivative is certified using arithmetic in $\mathbb{Q}(\sqrt{238})$ after a positive rescaling.
 - `check_finite_cells.py` checks the four-site identity, the Hessian thresholds, and the cotangent and rational collapse witnesses. `verify.py` evaluates the gap bound on examples and checks the exact cutoff for uniform compression. [Hessian and trial configurations](inverse-square.md) · [All-period calculations](all-period-riesz.md#how-large-must-a-uniformly-compressed-block-be)
 
 The optional flow generator uses SciPy. Run `python generate_flow.py alternative.json` for the fixed-ratio reference, or `python generate_flow.py alternative.json --reference charge-windows/open-75.json.gz` for one of the variable-ratio references. The stored certificates can be verified independently of how the reference positions and flows were generated. [Flow generator](generate_flow.py)
 
 ## Credit and version history
 
-Yingbo Sun (orcarider7) maintains this research. OpenAI Codex contributed to the proofs, verification code and writing. [Fixed-ratio review record](collapse-onset.md#verification-and-credit) · [Variable-ratio review record](collapse-ladder.md#attribution-and-checks) · [Citation metadata](CITATION.cff)
+OpenAI Codex contributed to the proofs, verification code and writing. The [six-site review record](https://github.com/orcarider7/paper-replication-lab/blob/main/REVIEW.md#six-site-stability-13-december-2026) documents the AI checks. This preprint has not undergone journal peer review.
+
+**Suggested citation**
+
+Sun, Yingbo (2026). *Finite-period collapse thresholds for alternating inverse-square particle chains*. [Preprint, version 0.4.0](https://github.com/orcarider7/alternating-riesz-chains/blob/v0.4.0/finite-period-collapse.pdf).
+
+[Fixed-ratio review record](collapse-onset.md#verification-and-credit) · [Variable-ratio review record](collapse-ladder.md#attribution-and-checks) · [Citation metadata](CITATION.cff)
 
 The current [manuscript](finite-period-collapse.pdf) presents the finite-cell theorem, the local-stability calculation and the certificate method together with their literature context. The earlier [fixed-ratio cutoff PDF](first-collapse.pdf) and [finite-threshold account PDF](finite-collapse-thresholds.pdf) record the original stages, including the algebraic six-site threshold treated in a [separate proof note](six-site-threshold.md). The [priority record](PRIOR-ART.md#search-record-and-limits) links to the dated releases and pinned source versions. [Companion replication studies](https://github.com/orcarider7/paper-replication-lab)

@@ -15,7 +15,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\repo}{https://github.com/orcarider7/alternating-riesz-chains}
-\newcommand{\snapshot}{\repo/tree/8bbd9c582faa45c7d06a66bb1a6aedf77afb6f1a}
+\newcommand{\snapshot}{\repo/tree/a9385bce92ffab0798ab836f1983ef2ab28d41fa}
 
 \title{Finite-period collapse thresholds for alternating inverse-square particle chains}
 \author{Yingbo Sun (\href{https://github.com/orcarider7}{orcarider7})\\[3pt]\small Independent Researcher}
@@ -24,23 +24,19 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We consider ordered one-dimensional periodic chains with alternating charges \(m\ge1\) and
-\(-1\) and pair energy \(-q_iq_j/r^2\). At fixed positive cell length, collapse means that
-the energy is unbounded below. The first period that permits collapse can differ from
-the first period that destabilizes the equally spaced state. We reduce the collapse
-criterion for a cell of \(2k+2\) sites with \(k\ge1\) to the sign of the energy of an open,
-heavy-ended block of \(2k+1\) sites. The
-resulting critical charge ratios decrease strictly from \(8\) to \(3+2\sqrt{2}\).
-Each finite critical ratio is attained by a zero-energy open block. The strict ordering
-gives a nonempty charge interval on which each even cell size from four onward is
-the first to collapse. For a fixed cell size, the energy attains a finite minimum
-up to and including its critical ratio.
-At \(m=6\), an integer certificate on a \(75\)-site block and a rational
-\(77\)-site open block establish that the first collapsing period is \(78\).
-A Fourier calculation at \(m=6\) shows that equal spacing remains a strict local
-minimum up to translation at period \(78\), with the first negative second
-variation at period \(96\). Four rational enclosures locate the
-changes in the first collapsing period for charge ratios near six.
+For a periodic chain with alternating charges \(m\ge1\) and \(-1\) and
+interaction \(-q_iq_j/r^2\), how many sites are needed for the energy to be
+unbounded below at fixed cell length? For \(2k+2\) sites, collapse occurs
+precisely when some open block of \(2k+1\) sites with heavy endpoints has
+negative energy. The critical charge ratios decrease strictly from \(8\)
+to \(3+2\sqrt2\). Every even period from four onward is the first to
+collapse on a nonempty interval of ratios. At each finite threshold the
+periodic energy still attains its minimum. Six is the smallest even period
+at which collapse can coexist with strict local minimality of the equally
+spaced state modulo translation. At the six-site Hessian threshold,
+an explicit cubic variation yields a saddle. At \(m=6\), exact certificates
+locate the first collapse at period \(78\), while the first negative
+second variation occurs at period \(96\).
 \end{abstract}
 
 \noindent\textbf{Keywords}\quad Alternating particle chains, inverse-square interaction,
@@ -64,7 +60,10 @@ every even period. The critical charge ratios decrease strictly to
 \(3+2\sqrt{2}\). As a result, every even cell size from four onward occurs as
 the first to collapse for a nonempty interval of ratios. The comparison with
 the Hessian at equal spacing separates two effects within the same model.
-At \(m=6\), period \(78\) already permits collapse, while the uniform
+Six sites already suffice for collapse while equal spacing remains a strict
+local minimum. At the charge ratio where the six-site Hessian first acquires
+a nontranslation zero mode, a cubic variation resolves the remaining
+stability question. At \(m=6\), period \(78\) already permits collapse, while the uniform
 configuration remains a strict local minimum modulo translation through
 period \(94\). Its first negative second variation is at period \(96\).
 The lower certificate at \(76\) controls every ordered configuration and the
@@ -83,11 +82,30 @@ Our open-block reduction uses a largest-gap cut to bound periodic image terms,
 and the finite-block comparison adapts the even--odd convexity argument of their
 Section~3.2 to unequal strengths.
 
+The periodic potential also has a precedent in deformed quantum
+Calogero--Moser--Sutherland systems. Set \(\theta_i=\pi x_i/L\).
+Summing over periodic images gives the pair kernel
+\(\csc^2(\theta_i-\theta_j)\) up to a positive scale, with a constant
+from self-images. For \(m>1\), take \(k=-1/m\) in equation (4) of the
+preprint of Sergeev and Veselov~\cite{sv2004}. The coefficients for
+light--light, heavy--heavy and mixed pairs, in that order, are
+\[
+ (2k(k+1),2(k^{-1}+1),2(k+1))
+ =\frac{2(m-1)}{m^2}(-1,-m^2,m).
+\]
+The trigonometric limit of Langmann's equation (4) with coupling
+\(1/m\) and coordinates \(2\theta_i\) gives the same comparison~\cite{lang2010}.
+This correspondence concerns the potential alone. Here we vary classical
+positions subject to strict alternation and ask when the energy has a lower
+bound and when equal spacing is locally stable.
+
 The equal-strength family in their Conjecture~2.7 has pair potentials
 \((-f,-f,f)\). A public draft gives a four-site Gaussian counterexample to that
 conjecture and obtains a neutral inverse-power bound~\cite{jiangdraft}.
 A subsequent Gaussian study gives a locally stable uniform state with a
-lower-energy six-site competitor~\cite{gaussianstability}. The inverse-square
+lower-energy six-site competitor~\cite{gaussianstability}. Another note
+examines nonlinear instability at the infinite-chain Gaussian
+threshold~\cite{gaussiancritical}. The inverse-square
 result here identifies when a singular, unequal-strength chain has energy
 unbounded below and computes when equal spacing separately loses local
 stability. In related lattice work, B\'etermin, Faulhuber and Kn\"upfer examine
@@ -98,6 +116,15 @@ magnetization~\cite{gll2009}. In the present model the gaps between individual
 particles can vary under a single fixed-length constraint and the two charge
 magnitudes can differ. The \href{\repo/blob/main/PRIOR-ART.md}{literature record}
 documents the search for an equivalent finite-period criterion.
+
+\subsection{Methodology}
+
+The threshold argument uses open chains, convexity and a comparison with
+collision limits. The stability test uses a two-site Fourier decomposition
+and, at the six-site endpoint, differentiation of the periodic kernel.
+The large-period examples use integer inequalities. A numerical search
+provided candidate configurations and flows. The proofs use only the
+verified inequalities and the explicit positions given below.
 
 \section{Model and main theorem}\label{sec:model}
 
@@ -302,8 +329,9 @@ and compactness of its closure give attainment, modulo translations.
 \subsection{Periodic minimizers at the critical ratio}
 
 Set \(m=\mu_k\). For \(k\ge2\), take a sequence approaching the boundary of the
-gap simplex. After a largest-gap cut and a subsequence, the gaps converge and
-the sites form contiguous clusters separated by gaps with positive limits.
+gap simplex. Pass to a subsequence realizing the energy liminf, and then to
+one on which the gaps converge and a fixed gap is largest. Cut there.
+The sites form contiguous clusters separated by gaps with positive limits.
 Interactions between distinct clusters within the cut cell and all periodic
 image terms stay bounded. Each nonsingleton cluster of size at most \(N-2\),
 and each light-ended cluster of size \(N-1\), reduces by endpoint deletion
@@ -331,9 +359,9 @@ the remaining energy tends to
 \]
 The first term sums the nonzero-period images of the cluster and light.
 Since \(K\) is minimized at \(L/2\), all boundary lower limits are
-at least \(B=\pi^2[2Q-(Q^2+1)/3]/(NL^2)\).
+at least \(E_{\partial}=\pi^2[2Q-(Q^2+1)/3]/(NL^2)\).
 
-To construct an interior configuration below \(B\), take an open block of
+To construct an interior configuration below \(E_{\partial}\), take an open block of
 zero energy at \(m=\mu_k\), with coordinates \(y_i\) translated so that
 \(\sum_i q_i y_i=0\), and put \(P_2=\sum_i q_i y_i^2\). Each light
 at a negative coordinate is paired with its immediate heavy to the left,
@@ -352,7 +380,7 @@ The regular part \(K(z)-z^{-2}\) is even at zero with second derivative
 \(\sum_{i,j}q_iq_j(y_j-y_i)^2=2QP_2\) in the image terms gives
 \[
 E_{N,L}
-= B+\frac{2\pi^4}{NL^4}P_2\left(1-\frac Q{15}\right)\varepsilon^2
+= E_{\partial}+\frac{2\pi^4}{NL^4}P_2\left(1-\frac Q{15}\right)\varepsilon^2
   +O(\varepsilon^4).
 \]
 Here \(Q\ge3m-2>15\) because \(k\ge2\) and \(m>3+2\sqrt2\).
@@ -513,8 +541,8 @@ The second diagonal entry is positive because \(m\ge1\) and \(e\le1/8\).
 At \(t=0\) the eigenvalues are \(0\) and \(2m\); the zero is the common
 translation. For \(N=2\) this is the only block. For positive \(t\) the
 bracket is increasing in \(t\in[0,1/2]\), so its sign at \(t=2/N\)
-determines semidefiniteness. At equality an extra zero mode leaves
-higher-order stability undecided. Under strict inequality the Hessian is
+determines semidefiniteness. At equality the Hessian alone does not settle
+local minimality. We resolve this case below for \(N=6\). Under strict inequality the Hessian is
 positive definite on the translation-free subspace. Conversely a negative
 eigenvalue yields a decreasing perturbation that preserves strict ordering.
 
@@ -534,6 +562,94 @@ sufficiently small displacements after removing common translation. At the
 same charge ratio, period and density, the compressed block from
 Section~\ref{sec:example} makes the energy arbitrarily negative.
 
+\subsection{The smallest period with a locally stable collapsing chain}
+
+\begin{corollary}\label{cor:six}
+The smallest even period at which the energy can be unbounded below
+while equal spacing is a strict local minimum modulo translation is six.
+At \(m=15/2\) the first collapsing period is six and the first negative
+Hessian direction occurs at period eight.
+\end{corollary}
+
+\begin{proof}
+For \(N=2\) collapse is impossible. For \(N=4\) it requires \(m>8\).
+Since \(H_4=8+1/8\), the Hessian then has a negative direction.
+
+Take \(m=15/2\). On the open block with positions \(0,1,2,3,4\) and
+heavy endpoints, the four nearest and two more distant mixed pairs give
+\[
+ S_5=\frac{38}{9}m-\frac{9}{16}m^2-\frac14=-\frac{43}{192}.
+\]
+Theorem~\ref{thm:main} gives collapse at six sites, while four sites still
+have a minimum. In Proposition~\ref{prop:hessian} the two margins are
+\[
+ H_6-(m+m^{-1})=\frac{197}{810},\qquad
+ H_8-(m+m^{-1})=-\frac{121}{1920}.
+\]
+Their signs give the local assertions.
+\end{proof}
+
+\subsection{A saddle at the six-site Hessian threshold}
+
+Let \(m_{\rm H}=(319+20\sqrt{238})/81\), the root larger than one of
+\(m+m^{-1}=H_6=638/81\). This is a local stability threshold. The collapse
+threshold \(\mu_2\) satisfies \(\mu_2<15/2<m_{\rm H}\) by the preceding
+example. The \href{\repo/blob/v0.4.0/six-site-threshold.md}{companion five-site certificate}
+gives \(7.44624222875<\mu_2<7.44624223510\). The argument below
+uses only the strict inequalities from the example.
+
+\begin{proposition}\label{prop:cubic}
+For \(N=6\) the equally spaced state is a strict local minimum modulo
+translation for \(1\le m<m_{\rm H}\) and a saddle for \(m\ge m_{\rm H}\).
+Hence strict local minimality and unbounded energy coexist precisely for
+\(\mu_2<m<m_{\rm H}\).
+\end{proposition}
+
+\begin{proof}
+Since \(m\mapsto m+m^{-1}\) is strictly increasing on \([1,\infty)\),
+Proposition~\ref{prop:hessian} settles both strict inequalities. Above
+\(m_{\rm H}\), the positive mode at frequency zero and the negative
+direction at the first nonzero frequency give both signs of variation.
+
+Fix \(m=m_{\rm H}\). Rescale to \(L=\pi\), put \(f(z)=\csc^2 z\), and set
+\[
+ r=\frac{39m}{81m-8},\qquad
+ v=(0,r,1,0,-1,-r),\qquad x_j(s)=j\pi/6+s v_j .
+\]
+Both signs of sufficiently small \(s\) preserve strict ordering. Up to a
+constant, the energy along this path is
+\[
+ E(s)=-\frac13\sum_{0\le i<j<6}q_iq_j f(x_j(s)-x_i(s)).
+\]
+Stationarity gives \(E'(0)=0\). Since \(f''=6f^2-4f\),
+\[
+ E''(0)=\frac43\big[(81m-8)r^2-78mr+81m-8m^2\big]=0,
+\]
+where substitution reduces the last equality to \(81m^2-638m+81=0\).
+
+For cyclic steps \(d=1,2\) write
+\(T_d=\sum_{j=0}^5 q_jq_{j+d}(v_{j+d}-v_j)^3\), with indices taken
+modulo six. Direct summation gives \(T_1=6mr(1-r)\) and
+\(T_2=6(r^3-m^2)\). These steps count each nonopposite pair once,
+using the evenness and periodicity of \(f\). Opposite pairs contribute
+zero at third order. In fact,
+\[
+ f'''(\pi/6)=-352\sqrt3,\qquad f'''(\pi/3)=-32/\sqrt3,\qquad
+ f'''(\pi/2)=0 .
+\]
+It follows that
+\[
+ E'''(0)=\frac{64}{\sqrt3}\big[33mr(1-r)+r^3-m^2\big]>0 .
+\]
+Indeed, \(7<m<8\) implies \(13/27<r<1/2\), so
+\(33r(1-r)>33\cdot13\cdot14/27^2>8>m\). Thus
+\(E(s)-E(0)=E'''(0)s^3/6+O(s^4)\) takes both signs arbitrarily close
+to zero. This proves the saddle assertion at equality. By
+Theorem~\ref{thm:main}, six sites permit collapse exactly when
+\(m>\mu_2\). Intersecting this range with \(1\le m<m_{\rm H}\) gives
+the stated open interval.
+\end{proof}
+
 \section{Discussion}
 
 The fixed-period threshold separates the existence of a finite lower bound
@@ -551,7 +667,11 @@ small displacements of the uniform state raise its energy after common
 translation is removed. In that same cell, compressing the certified block
 gives arbitrarily negative energy at the same density. A Hessian near the uniform
 configuration tests only the former behaviour. The open-block comparison tests
-boundedness over the full cell configuration space.
+boundedness over the full cell configuration space. The six-site example
+exhibits the same distinction with only five open sites. Its cubic term
+also shows why the positive semidefinite Hessian at equality needs a
+separate test. The argument does not classify the Hessian endpoints
+for periods greater than six.
 
 The setting is a classical potential-energy problem without a minimum gap.
 The threshold concerns a fixed finite cell. Thermodynamic stability in the
@@ -616,29 +736,31 @@ Run the following commands from the repository root.
 \begin{quote}
 \ttfamily
 python check\_collapse\_onset.py\\
-python check\_charge\_windows.py
+python check\_charge\_windows.py\\
+python check\_finite\_cells.py\\
+python check\_six\_site.py\\
+python check\_six\_site\_endpoint.py
 \end{quote}
 The scripts use only the Python standard library. The
 \nolinkurl{check_finite_cells.py} script independently checks the Fourier
 threshold formula and the signs at periods \(94\) and \(96\).
+The \nolinkurl{check_six_site.py} script checks the enclosure for \(\mu_2\).
+The \href{\repo/blob/a9385bce92ffab0798ab836f1983ef2ab28d41fa/check_six_site_endpoint.py}{six-site endpoint script} uses exact
+arithmetic in \(\mathbb{Q}(\sqrt{238})\) to check the derivatives in
+Proposition~\ref{prop:cubic} from all fifteen unordered pairs.
+
+\paragraph{Research assistance.}
+OpenAI Codex helped derive and check the arguments, including threshold
+attainment and the cubic variation, and contributed code and manuscript text.
+The \href{https://github.com/orcarider7/paper-replication-lab/blob/main/REVIEW.md}{technical review record}
+describes the AI checks and their limits. This preprint has not undergone
+journal peer review.
 
 \paragraph{Funding.}
 No specific funding was received for this study.
 
 \paragraph{Competing interests.}
 The author declares no relevant financial or non-financial competing interests.
-
-\paragraph{Use of generative AI.}
-OpenAI Codex assisted with deriving and checking arguments, developing the
-integer certificates and verification code, and drafting the manuscript.
-Additional model-assisted checks concerned the threshold proof, the analytic
-reductions, and the exact computations. A second review by OpenAI Codex
-helped develop and check the critical-ratio attainment argument, as documented in the
-\href{https://github.com/orcarider7/paper-replication-lab/blob/main/REVIEW.md}{central review record}. The
-\href{\repo/blob/8bbd9c582faa45c7d06a66bb1a6aedf77afb6f1a/collapse-ladder.md\#attribution-and-checks}{research record}
-documents the tools and their roles. The calculations can be verified using
-the explicit arguments, certificate inputs and scripts cited above.
-
 
 \begin{thebibliography}{9}
 
@@ -647,6 +769,20 @@ L.~B\'etermin, H.~Kn\"upfer, and F.~Nolte,
 Note on crystallization for alternating particle chains.
 \emph{J. Stat. Phys.} \textbf{181}, 803--815 (2020).
 \href{https://doi.org/10.1007/s10955-020-02603-2}{doi:10.1007/s10955-020-02603-2}.
+
+\bibitem{sv2004}
+A.~N.~Sergeev and A.~P.~Veselov,
+Deformed quantum Calogero--Moser problems and Lie superalgebras.
+\emph{Commun. Math. Phys.} \textbf{245}, 249--278 (2004).
+\href{https://doi.org/10.1007/s00220-003-1012-4}{doi:10.1007/s00220-003-1012-4}.
+\href{https://arxiv.org/abs/math-ph/0303025}{Preprint}.
+
+\bibitem{lang2010}
+E.~Langmann, Source identity and kernel functions for elliptic
+Calogero--Sutherland type systems.
+\emph{Lett. Math. Phys.} \textbf{94}, 63--75 (2010).
+\href{https://doi.org/10.1007/s11005-010-0416-2}{doi:10.1007/s11005-010-0416-2}.
+\href{https://arxiv.org/abs/1003.0857}{Preprint}.
 
 \bibitem{jiangdraft}
 G.~Jiang (corresponding author),
@@ -658,6 +794,12 @@ Public research draft (2026), with Codex credited in the manuscript.
 \texttt{gamehhh7}, Add a follow-up note on the Gaussian stability threshold.
 Public research note in pull request 4, xiujiang4/alternating-particle-chains (2026).
 \href{https://github.com/xiujiang4/alternating-particle-chains/pull/4}{Study and discussion}.
+
+\bibitem{gaussiancritical}
+\texttt{bowen-rgb}, Add linked note on nonlinear instability at the infinite
+Gaussian threshold. Public research note in pull request 10,
+xiujiang4/alternating-particle-chains (2026).
+\href{https://github.com/xiujiang4/alternating-particle-chains/pull/10}{Study and discussion}.
 
 \bibitem{bfk2021}
 L.~B\'etermin, M.~Faulhuber, and H.~Kn\"upfer,

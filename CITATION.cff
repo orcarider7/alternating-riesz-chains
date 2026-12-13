@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this version of the verification software and notes. Yingbo Sun (orcarider7) maintains the repository. The README describes the AI contributions and credits the original researchers."
+message: "Please cite the preprint for the mathematical results or this version of the software for the verification code."
 title: "When do alternating Riesz chains collapse?"
 type: software
 authors:
@@ -8,8 +8,8 @@ authors:
     website: "https://github.com/orcarider7"
 repository-code: "https://github.com/orcarider7/alternating-riesz-chains"
 url: "https://github.com/orcarider7/alternating-riesz-chains"
-version: "0.3.0"
-date-released: 2026-11-26
+version: "0.4.0"
+date-released: 2026-12-13
 keywords:
   - "Riesz energy"
   - "alternating particle chains"
@@ -17,3 +17,14 @@ keywords:
   - "inverse-square potential"
   - "first collapsing period"
   - "finite-period critical charge ratios"
+  - "six-site local stability"
+preferred-citation:
+  type: unpublished
+  title: "Finite-period collapse thresholds for alternating inverse-square particle chains"
+  authors:
+    - given-names: Yingbo
+      family-names: Sun
+      website: "https://github.com/orcarider7"
+  year: 2026
+  version: "0.4.0"
+  url: "https://github.com/orcarider7/alternating-riesz-chains/blob/v0.4.0/finite-period-collapse.pdf"

@@ -1,17 +1,17 @@
 # The collapse threshold for period six
 
-Consider a periodic chain with six sites, alternating charges $m,-1$ with $m\ge 1$, pair energy $-q_iq_j/r^2$, and fixed positive cell length. There is a critical ratio $m_*$ with
+Consider a periodic chain with six sites, alternating charges $m,-1$ with $m\ge 1$, pair energy $-q_iq_j/r^2$, and fixed positive cell length. There is a critical ratio $\mu_2$ with
 
 $$
-7.44624222875 < m_* < 7.44624223510.
+7.44624222875 < \mu_2 < 7.44624223510.
 $$
 
-The periodic energy attains a finite minimum for $1\le m\le m_*$, including at the threshold. Its infimum is $-\infty$ for $m>m_*$. [Critical-ratio attainment proof, Section 4.4, pp. 5–6](finite-period-collapse.pdf#page=5)
+The periodic energy attains a finite minimum for $1\le m\le \mu_2$, including at the threshold. Its infimum is $-\infty$ for $m>\mu_2$. [Critical-ratio attainment proof, Section 4.4, pp. 5–7](finite-period-collapse.pdf#page=5)
 
 The exact ratio is
 
 $$
-m_* = \frac{16(1+3u_*)}{9(1-u_*)^3},
+\mu_2 = \frac{16(1+3u_*)}{9(1-u_*)^3},
 $$
 
 where $u_*$ is the unique root in $(1/4,13/50)$ of
@@ -21,6 +21,33 @@ $$
 $$
 
 Run `python check_six_site.py` for a rational verification of the enclosure.
+
+## Local stability and the cubic test
+
+The collapse threshold $\mu_2$ concerns **all** admissible positions. To test **small** perturbations of equal spacing at fixed length, use the [Hessian bound](inverse-square.md#the-uniform-chain-hessian). For $m\ge1$, $m+1/m$ increases strictly. At six sites it reaches $638/81$ at
+
+$$
+m_{\rm H}=\frac{319+20\sqrt{238}}{81}\approx7.7474687952.
+$$
+
+| Charge ratio at six sites | Global energy | Equal spacing modulo translation |
+| --- | --- | --- |
+| $1\le m\le\mu_2$ | Finite minimum attained | Strict local minimum |
+| $\mu_2<m<m_{\rm H}$ | Unbounded below | Strict local minimum |
+| $m=m_{\rm H}$ | Unbounded below | Saddle detected by a cubic term |
+| $m>m_{\rm H}$ | Unbounded below | Saddle with a negative second variation |
+
+At $m=15/2$, five equally spaced open sites with unit gaps have $S_5=-43/192$. Compressing these five sites and leaving the sixth apart gives collapse. The Hessian margins $H_N-(m+1/m)$ at six and eight sites are $197/810$ and $-121/1920$, respectively. Two sites never collapse. Four sites require $m>8$ to collapse, which already gives a negative direction since $H_4=8+1/8$. This proves minimality among even periods.
+
+At $m=m_{\rm H}$ choose cell length $\pi$, put $r=39m/(81m-8)$, and perturb $x_j=j\pi/6$ by $s v_j$ with $v=(0,r,1,0,-1,-r)$. Along this line $E'(0)=E''(0)=0$ and
+
+$$
+E'''(0)=\frac{64}{\sqrt3}\left(33mr(1-r)+r^3-m^2\right)>0.
+$$
+
+Small positive and negative displacements therefore give energies on opposite sides of the unperturbed value. This is a statement about the energy landscape at fixed length. No time evolution is assumed. [Corollary 4 and Proposition 5](finite-period-collapse.pdf#page=9) · [Exact check of all 15 pairs](check_six_site_endpoint.py)
+
+Run `python check_six_site_endpoint.py` from the repository root. Only the displayed approximations use floating point. The algebraic certificate below locates the lower endpoint $\mu_2$.
 
 ## Reduction to five sites
 
@@ -36,13 +63,13 @@ $$
 F(m,u)=\frac{4(1+u)}{(1-u)^2}+\frac{2-1/(4m)}{u}-\frac{9m}{4}.
 $$
 
-For $m\ge6$, this function is strictly convex in $u$, diverges at both endpoints, and has negative derivative at $u=1/4$ because $2-1/(4m)>52/27$. Its unique minimizing $u$ therefore exceeds $1/4$. The stationarity equation below expresses $u$ as the inverse of a continuous, strictly increasing function evaluated at $2-1/(4m)$. Thus the minimum depends continuously on $m$. It decreases strictly for $m\ge 6$ since $\partial_m F=1/(4m^2u)-9/4<0$ for $u\ge1/4$. At $m=6$ the minimum is positive. Indeed, the first two terms in the equivalent expression $2/(1-t)^2+(2-1/(4m))/t^2+2/(1+t)^2-9m/4$ sum to at least $14$ by convexity of the inverse square. At $m=8$, evaluating at $u=1/4$ gives a negative value. Hence there is a unique stationary zero with $6<m_*<8$ and $u_*>1/4$.
+For $m\ge6$, this function is strictly convex in $u$, diverges at both endpoints, and has negative derivative at $u=1/4$ because $2-1/(4m)>52/27$. Its unique minimizing $u$ therefore exceeds $1/4$. The stationarity equation below expresses $u$ as the inverse of a continuous, strictly increasing function evaluated at $2-1/(4m)$. Thus the minimum depends continuously on $m$. It decreases strictly for $m\ge 6$ since $\partial_m F=1/(4m^2u)-9/4<0$ for $u\ge1/4$. At $m=6$ the minimum is positive. Indeed, the first two terms in the equivalent expression $2/(1-t)^2+(2-1/(4m))/t^2+2/(1+t)^2-9m/4$ sum to at least $14$ by convexity of the inverse square. At $m=8$, evaluating at $u=1/4$ gives a negative value. Hence there is a unique stationary zero with $6<\mu_2<8$ and $u_*>1/4$.
 
-The stationarity condition is $2-1/(4m)=4u^2(3+u)/(1-u)^3$. Substituting it into $F=0$ gives the formula for $m_*$, and eliminating $m$ gives the displayed polynomial. For $u>1/4$, the formula for $m$ is increasing and gives $m>6$. Thus every root in $(1/4,1)$ corresponds to the unique stationary zero just established. The verifier checks opposite polynomial signs at $1/4$ and $13/50$.
+The stationarity condition is $2-1/(4m)=4u^2(3+u)/(1-u)^3$. Substituting it into $F=0$ gives the formula for $\mu_2$, and eliminating $m$ gives the displayed polynomial. For $u>1/4$, the formula for $m$ is increasing and gives $m>6$. Thus every root in $(1/4,1)$ corresponds to the unique stationary zero just established. The verifier checks opposite polynomial signs at $1/4$ and $13/50$.
 
 ## A global certificate at the critical ratio
 
-Set $t=\sqrt{u_*}$, $m=m_*$ and let $B=(0,1-t,1,1+t,2)$ denote the reference positions. For each same-charge pair $i<j$, assign a demand $q_iq_j/(B_j-B_i)^3$ and route it from $i$ to $j$ along strictly increasing paths of mixed edges. The capacity of a mixed edge $(a,b)$ is $m/(B_b-B_a)^3$. Use the following paths.
+Set $t=\sqrt{u_*}$, $m=\mu_2$ and let $B=(0,1-t,1,1+t,2)$ denote the reference positions. For each same-charge pair $i<j$, assign a demand $q_iq_j/(B_j-B_i)^3$ and route it from $i$ to $j$ along strictly increasing paths of mixed edges. The capacity of a mixed edge $(a,b)$ is $m/(B_b-B_a)^3$. Use the following paths.
 
 - The pairs $(0,2)$, $(2,4)$ and $(1,3)$ each use the path through their single intervening site.
 - The pair $(0,4)$ sends $m/(1+t)^3$ along each of the paths $(0,3,4)$ and $(0,1,4)$. It sends the remaining $m^2/8-2m/(1+t)^3$ along $(0,1,2,3,4)$. This is positive since $t>1/2$ and $m>6>128/27$.
@@ -63,8 +90,8 @@ The convexity weights are the actual edge lengths divided by $x_j-x_i$. Multiply
 
 ## Periodic energy across the threshold
 
-At $m=1$, each same-charge pair $(i,j)$ can be compared to the two shorter mixed edges $(i,j-1)$ and $(i+1,j)$. Both maps are injective, so averaging the corresponding bounds spends at most one unit of each mixed edge. For the span-two same-charge pairs, convexity gives the sharper bound $(a+b)^{-2}\le(a^{-2}+b^{-2})/8$ in terms of their two adjacent gaps $a,b$. Each adjacent edge belongs to at most two such pairs, and the longer same-charge pair uses only the span-three mixed edges. Consequently $S_5$ at $m=1$ is at least $3/4$ times the sum of the inverse squares of the four gaps. For fixed positions, $S_5/m=R-mH-L/m$ is concave in $m>0$. Interpolation between $1$ and $m_*$ gives a positive multiple of the same gap bound for each $1\le m<m_*$. The terminal-light comparison also controls its final adjacent gap since its nearest heavy contributes, after pairing with the preceding light, at least $(m-1)$ times the inverse square of that gap. At $m=1$, writing the final gap as $b$ and the previous gap as $a$, this pair contributes $b^{-2}-(a+b)^{-2}$. Together with the five-site control of $a^{-2}$ this diverges if $b\to0$. Hence the periodic energy diverges to $+\infty$ at the boundary of the fixed-length gap simplex for $1\le m<m_*$, which gives attainment by continuity and compactness.
+At $m=1$, each same-charge pair $(i,j)$ can be compared to the two shorter mixed edges $(i,j-1)$ and $(i+1,j)$. Both maps are injective, so averaging the corresponding bounds spends at most one unit of each mixed edge. For the span-two same-charge pairs, convexity gives the sharper bound $(a+b)^{-2}\le(a^{-2}+b^{-2})/8$ in terms of their two adjacent gaps $a,b$. Each adjacent edge belongs to at most two such pairs, and the longer same-charge pair uses only the span-three mixed edges. Consequently $S_5$ at $m=1$ is at least $3/4$ times the sum of the inverse squares of the four gaps. For fixed positions, $S_5/m=R-mH-L/m$ is concave in $m>0$. Interpolation between $1$ and $\mu_2$ gives a positive multiple of the same gap bound for each $1\le m<\mu_2$. The terminal-light comparison also controls its final adjacent gap since its nearest heavy contributes, after pairing with the preceding light, at least $(m-1)$ times the inverse square of that gap. At $m=1$, writing the final gap as $b$ and the previous gap as $a$, this pair contributes $b^{-2}-(a+b)^{-2}$. Together with the five-site control of $a^{-2}$ this diverges if $b\to0$. Hence the periodic energy diverges to $+\infty$ at the boundary of the fixed-length gap simplex for $1\le m<\mu_2$, which gives attainment by continuity and compactness.
 
-At $m=m_*$, opening a zero-energy five-site block gives an interior configuration below every boundary energy limit, so the periodic minimum is attained. [Manuscript, Section 4.4, pp. 5–6](finite-period-collapse.pdf#page=5)
+At $m=\mu_2$, opening a zero-energy five-site block gives an interior configuration below every boundary energy limit, so the periodic minimum is attained. [Manuscript, Section 4.4, pp. 5–7](finite-period-collapse.pdf#page=5)
 
-For $m>m_*$ use the same reference block. Its $F(m,u_*)$ is strictly decreasing for $m\ge m_*$ and is zero at $m_*$. Thus the block has negative energy and yields collapse by compression.
+For $m>\mu_2$ use the same reference block. Its $F(m,u_*)$ is strictly decreasing for $m\ge \mu_2$ and is zero at $\mu_2$. Thus the block has negative energy and yields collapse by compression.

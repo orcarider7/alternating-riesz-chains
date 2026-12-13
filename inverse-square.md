@@ -19,7 +19,7 @@ $$
 m+m^{-1}\le H_N,\qquad H_N=6+8u_N+2u_N^2.
 $$
 
-Under strict inequality the uniform chain is a strict local minimizer modulo translation. If $m+m^{-1}>H_N$, arbitrarily small admissible displacements decrease its energy. At equality the Hessian has an additional zero direction and the quadratic calculation alone does not decide local minimality. At $N=2$ the relative displacement always has positive second variation.
+Under strict inequality the uniform chain is a strict local minimizer modulo translation. If $m+m^{-1}>H_N$, arbitrarily small admissible displacements decrease its energy. At equality the Hessian has an additional zero direction and the quadratic calculation alone does not decide local minimality. At $N=2$ the relative displacement always has positive second variation. For $N=6$, a [third-order test](six-site-threshold.md#local-stability-and-the-cubic-test) settles equality at $m=(319+20\sqrt{238})/81$. Equal spacing is a saddle there. [Detailed proof](finite-period-collapse.pdf#page=9) · [Exact verifier](check_six_site_endpoint.py)
 
 **Proof.** Opposite neighbors at distances $kh$ and $-kh$ cancel each other's forces at each site, so the uniform chain is stationary. For a real $N$-periodic displacement $v$, its second variation is
 
