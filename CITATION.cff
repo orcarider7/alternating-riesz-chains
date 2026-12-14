@@ -8,7 +8,7 @@ authors:
     website: "https://github.com/orcarider7"
 repository-code: "https://github.com/orcarider7/alternating-riesz-chains"
 url: "https://github.com/orcarider7/alternating-riesz-chains"
-version: "0.5.0"
+version: "0.6.0"
 date-released: 2026-12-14
 keywords:
   - "Riesz energy"
@@ -18,6 +18,8 @@ keywords:
   - "first collapsing period"
   - "finite-period critical charge ratios"
   - "nonlinear stability at the Hessian threshold"
+  - "long-period limit"
+  - "critical density profiles"
 preferred-citation:
   type: unpublished
   title: "Finite-period collapse thresholds for alternating inverse-square particle chains"
@@ -26,5 +28,5 @@ preferred-citation:
       family-names: Sun
       website: "https://github.com/orcarider7"
   year: 2026
-  version: "0.5.0"
-  url: "https://github.com/orcarider7/alternating-riesz-chains/blob/v0.5.0/finite-period-collapse.pdf"
+  version: "0.6.0"
+  url: "https://github.com/orcarider7/alternating-riesz-chains/blob/v0.6.0/finite-period-collapse.pdf"

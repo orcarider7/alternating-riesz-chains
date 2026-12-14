@@ -15,7 +15,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\repo}{https://github.com/orcarider7/alternating-riesz-chains}
-\newcommand{\snapshot}{\repo/tree/d5de2144858c54c8bc7ae6345a7b6a99c2dfacce}
+\newcommand{\snapshot}{\repo/tree/a5667782769d2e6466cbbbe89bd051b35ee42062}
 
 \title{Finite-period collapse thresholds for alternating inverse-square particle chains}
 \author{Yingbo Sun (\href{https://github.com/orcarider7}{orcarider7})\\[3pt]\small Independent Researcher}
@@ -24,25 +24,24 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For a periodic chain with alternating charges \(m\ge1\) and \(-1\) and
-interaction \(-q_iq_j/r^2\), how many sites are needed for the energy to be
-unbounded below at fixed cell length? For \(2k+2\) sites, collapse occurs
-precisely when some open block of \(2k+1\) sites with heavy endpoints has
-negative energy. The critical charge ratios decrease strictly from \(8\)
-to \(3+2\sqrt2\). Every even period from four onward is the first to
-collapse on a nonempty interval of ratios. At each finite threshold the
-periodic energy still attains its minimum. For every even period of at least six sites,
-the collapse threshold lies strictly below the charge ratio at which
-equal spacing loses strict local minimality modulo translation. At the
-latter threshold equal spacing is a saddle. A cubic variation proves
-this for six sites, and a second harmonic correction gives fourth-order
-descent for every longer period. At \(m=6\), exact certificates
-locate the first collapse at period \(78\), while the first negative
-second variation occurs at period \(96\).
+For a chain with alternating charges \(m\ge1\) and \(-1\) and interaction
+\(-q_iq_j/r^2\), the energy of a fixed-length cell of \(N=2k+2\) sites
+is unbounded below precisely when a heavy-ended open block of \(N-1\)
+sites can have negative energy. The critical ratios \(\mu_k\) decrease
+strictly from \(8\) to \(m_*=3+2\sqrt2\). The minimum is attained at
+each threshold. For \(N\ge6\), collapse is possible while equal spacing
+is still a strict local minimum modulo translation. At the local threshold
+it is a saddle. We prove that \(N(\mu_k+\mu_k^{-1}-6)\) converges to a
+constant \(\Gamma\) determined by a fractional seminorm on probability
+densities. Normalized critical blocks converge along subsequences, up to
+translation, to minimizers of this quotient. As \(m\downarrow m_*\), the
+ratio of the first collapsing period to the first period with a negative
+second variation tends to \(\Gamma/16\in[3/4,3\sqrt3/(2\pi)]\).
+At \(m=6\), exact certificates give periods \(78\) and \(96\), respectively.
 \end{abstract}
 
 \noindent\textbf{Keywords}\quad Alternating particle chains, inverse-square interaction,
-energy minimization, finite-period collapse, charge thresholds, exact certificates
+finite-period collapse, critical profiles, fractional seminorm
 
 \section{Introduction}
 
@@ -69,11 +68,12 @@ locates this interval and shows that it overlaps the range in which the
 given period is the first to collapse. Its upper endpoint requires a
 nonlinear test. There the Hessian has a nontranslation zero mode, and
 Propositions~\ref{prop:cubic} and~\ref{prop:quartic} show that the
-uniform state is a saddle.
+uniform state is a saddle. Theorem~\ref{thm:limit} quantifies the
+separation as the period grows. The leading correction for collapse
+comes from optimizing the shape of a long open block.
 
-At \(m=6\), period \(78\) already permits collapse, while the uniform
-configuration remains a strict local minimum modulo translation through
-period \(94\). Its first negative second variation is at period \(96\).
+At \(m=6\), collapse starts at period \(78\) and the first negative
+second variation occurs at period \(96\).
 The lower certificate at \(76\) controls every ordered configuration and the
 upper certificate at \(78\) is a single explicitly specified rational block.
 
@@ -913,6 +913,386 @@ in Theorem~\ref{thm:main} gives the coexistence interval. Since
 \(\mu_k<\mu_{k-1}\), the stated interval for a first collapse is also nonempty.
 \end{proof}
 
+\section{The long-period limit}\label{sec:long}
+
+The separation in Theorem~\ref{thm:coexist} holds at each finite period.
+How much of the local stability range above \(m_*\) is already subject to
+collapse as the period grows? We use the increasing charge coordinate
+\[
+ \delta(m)=m+m^{-1}-6,\qquad \Delta_N=\delta(\mu_k),\quad N=2k+2.
+\]
+The local threshold satisfies \(N\delta(m_{\rm H}(N))\to16\).
+The collapse threshold has a different leading coefficient. For a real
+function on the line write
+\[
+ {\cal D}(f)=\iint_{\mathbb R^2}\frac{(f(x)-f(y))^2}{(x-y)^2}\,dx\,dy,
+ \qquad
+ I=\inf_{\substack{f\ge0,\ \|f\|_1=1\\ f\in H^{1/2}(\mathbb R)\cap L^3(\mathbb R)}}
+       \frac{{\cal D}(f)}{\int f^3}.
+\]
+All unmarked integrals in the density problem are over the real line.
+The quotient is invariant under mass-preserving dilations.
+
+\begin{theorem}\label{thm:limit}
+As \(N=2k+2\to\infty\),
+\begin{equation}\label{eq:limit}
+ N\Delta_N\longrightarrow \Gamma=\frac{12I}{\pi^2},
+ \qquad 12\le\Gamma\le\frac{24\sqrt3}{\pi}<16 .
+\end{equation}
+In particular
+\[
+ N\big(m_{\rm H}(N)-\mu_k\big)
+ \longrightarrow \frac{16-\Gamma}{1-m_*^{-2}} .
+\]
+Let \(N_{\rm c}(m)\) be the first collapsing period and \(N_-(m)\)
+the first even period with a negative second variation at equal spacing.
+As \(m\downarrow m_*\) from above,
+\[
+ \delta(m)N_{\rm c}(m)\longrightarrow\Gamma,\qquad
+ \delta(m)N_-(m)\longrightarrow16,\qquad
+ \frac{N_{\rm c}(m)}{N_-(m)}\longrightarrow\frac{\Gamma}{16}.
+\]
+\end{theorem}
+
+The proof also gives information about the shape of a block that reaches
+zero energy at its critical ratio. Choose any such block from
+Theorem~\ref{thm:main}. Write \(n=N-2\) for its number of gaps \(d_i\)
+and choose the length scale so that \(\sum_i d_i^{-2}=n^3\).
+Spread mass \(1/n\) uniformly on each gap. The resulting density
+\(\rho_n\) is zero outside the block and satisfies
+\begin{equation}\label{eq:gapdensity}
+ \rho_n|_{(x_i,x_{i+1})}=r_i=\frac1{nd_i},\qquad
+ \int\rho_n=\int\rho_n^3=1,\qquad r_i\le\sqrt n .
+\end{equation}
+
+\begin{corollary}\label{cor:profile}
+Every sequence of these normalized critical blocks with \(N\to\infty\)
+has a subsequence whose densities, after translation, converge in
+\(L^1\) and \(L^3\) to a minimizer of \(I\).
+\end{corollary}
+
+We first bound \(I\), then prove the lower limit by an estimate uniform
+over all critical blocks. A quantile construction gives the upper limit.
+We finish with compactness and the period comparison.
+
+\subsection{Bounds for the continuum quotient}\label{sec:continuum}
+
+Use \(\widehat f(\xi)=\int f(x)e^{-{\rm i}x\xi}\,dx\). Plancherel's formula
+for translations and \(\int(1-\cos y)y^{-2}\,dy=\pi\) give
+\[
+ {\cal D}(f)=\int |\xi|\,|\widehat f(\xi)|^2\,d\xi.
+\]
+Smooth compactly supported probability densities suffice in the infimum.
+Indeed, cut off by \(0\le\chi(x/R)\le1\), where \(\chi\) is smooth,
+compactly supported and equal to one near zero. For the discarded part,
+split its difference into a multiple of \(f(x)-f(y)\) and a multiple of
+\(\chi(x/R)-\chi(y/R)\). Dominated convergence controls the first term
+in the seminorm. The second contributes at most \(C\|f\|_2^2/R\) to
+the squared seminorm, by integrating
+\(\min\{1,|x-y|^2/R^2\}/|x-y|^2\) in \(x\). Nonnegative mollification
+then converges in the seminorm by the Fourier formula, and in \(L^1,L^3\)
+by approximation. Normalize the mass at the end.
+
+For a smooth compactly supported probability density put \(F=\widehat f\) and
+\(M=\int_0^\infty |F|^2=\pi\int f^2\).
+In the Fourier integral for \(\int f^3\), the three frequencies sum to zero.
+Partition by the sign and the index of the frequency of opposite sign to
+the other two. Permuting the three variables and using conjugate symmetry gives
+\begin{align}
+ \int f^3
+ &=\frac{6}{(2\pi)^2}\operatorname{Re}
+       \int_{u,v>0} F(u)F(v)\overline{F(u+v)}\,du\,dv \notag\\
+ &\le \frac{3}{2\pi^2}M\sqrt{{\cal D}(f)/2}.\label{eq:cubicfourier}
+\end{align}
+Here Cauchy--Schwarz uses
+\(\int_{u,v>0}|F(u+v)|^2\,du\,dv=\int_0^\infty \xi|F(\xi)|^2\,d\xi\).
+The inequality extends by approximation to nonnegative functions of finite
+mass and seminorm in \(L^2\cap L^3\), with no mass normalization required.
+
+Returning to the mass-one case, set \(h(x)=|F(Mx)|^2\) on \(x\ge0\).
+Then \(0\le h\le1\), \(\int_0^\infty h=1\), and every cosine integral
+of \(h\) is nonnegative by Plancherel, since it is a positive multiple
+of an autocorrelation of \(f\). With \(l=3/2\) put
+\[
+ \phi(x)=l/4-\operatorname{dist}(x,l\mathbb Z)
+   =\frac{2l}{\pi^2}\sum_{j\ge1,\ j\ {\rm odd}}
+                       \frac{\cos(2\pi jx/l)}{j^2}.
+\]
+The series follows by integrating the two linear pieces. Its absolute
+convergence gives \(\int_0^\infty\phi h\ge0\).
+The function \(w(x)=x-\phi(x)\) is nondecreasing. With \(\chi_{[0,1]}\) the indicator of the unit interval, integrating
+\((w(x)-w(1))(h(x)-\chi_{[0,1]}(x))\ge0\) yields
+\[
+ \frac{{\cal D}(f)}{2M^2}
+  =\int_0^\infty xh(x)\,dx\ge\int_0^1 (x-\phi(x))\,dx=\frac9{16}.
+\]
+Substitution into~\eqref{eq:cubicfourier} gives
+\(\pi^2\int f^3\le{\cal D}(f)\). Conversely, the standard normal density
+has \(F(\xi)=e^{-\xi^2/2}\), \({\cal D}(f)=1\) and
+\(\int f^3=1/(2\pi\sqrt3)\). This proves the bounds in~\eqref{eq:limit}
+for \(12I/\pi^2\).
+
+\subsection{An exact remainder for the open chain}\label{sec:remainder}
+
+Consider \(n+1\) sites, \(n\) even, with heavy ends, at any \(m\ge1\).
+Write \(a=(m-1)/2\), \(b=(m+1)/2\) and \(q_i=a+(-1)^i b\).
+For \(s>0\), set \(K_s(x)=e^{-s|x|}\), \(\nu=\sum_i q_i\delta_{x_i}\),
+\(u=K_s*\nu\), \(u_i=u(x_i)\), \(t_i=\tanh(sd_i/2)\). Define
+\[
+ Q_s=\sum_i q_i u_i,\qquad
+ R_s=m^2+\sum_{i=0}^{n-1}(a^2/t_i+b^2t_i)-Q_s .
+\]
+We keep the diagonal terms in \(Q_s\). The exponential gap comparison
+for a periodic chain~\cite{jiangdraft} has the following open-chain form:
+\begin{align}
+ R_s={}&\tfrac12(u_0-m)^2+\tfrac12(u_n-m)^2\notag\\
+ &+\sum_{i=0}^{n-1}\left[
+ \frac{t_i}{4}\left(u_i+u_{i+1}-\frac{2a}{t_i}\right)^2
+ +\frac{1}{4t_i}\big(u_i-u_{i+1}-2(-1)^ib t_i\big)^2
+ \right].\label{eq:squares}
+\end{align}
+Indeed, \(-u''+s^2u=2s\nu\) gives
+\(Q_s=(2s)^{-1}\int[(u')^2+s^2u^2]\).
+In \(2\sum q_i u_i-Q_s\) use this integral for the last term.
+On each gap, the exponential solution with endpoint values \(v,w\)
+contributes \([t_i(v+w)^2+(v-w)^2/t_i]/4\) to the integral including
+the factor \(1/(2s)\), by evaluating \([uu']/(2s)\).
+The two exterior half-lines contribute \(u_0^2/2,u_n^2/2\).
+Assign the linear term \(a(v+w)+(-1)^ib(v-w)\) to each gap
+and \(mu_0,mu_n\) to the two ends. Completing squares proves~\eqref{eq:squares}.
+
+The diagonal sum is \(m^2+n(a^2+b^2)\), so the once-counted exponential
+energy is \((m^2+n(a^2+b^2)-Q_s)/2\).
+Using \(d^{-2}=\int_0^\infty se^{-sd}\,ds\) gives
+\begin{equation}\label{eq:openrem}
+ \frac{S_{n+1}}{m}=-\frac{\pi^2\delta(m)}{48}\sum_i d_i^{-2}
+                   +\frac1{2m}\int_0^\infty sR_s\,ds .
+\end{equation}
+In fact each gap contributes
+\(-a^2/(e^{sd_i}-1)+b^2/(e^{sd_i}+1)\) before integration
+against \(s\,ds\), besides the remainder. The two integrals with unit
+gap are \(\pi^2/6\) and \(\pi^2/12\), respectively, by geometric expansion.
+For a fixed block \(R_s=O(1/s)\) near zero and decays exponentially at
+infinity because the diagonal cancels.
+
+\subsection{The lower limit for arbitrary critical blocks}
+
+In~\eqref{eq:openrem} take \(m=\mu_k\) and a zero-energy block normalized
+as in~\eqref{eq:gapdensity}. Write \(\rho=\rho_n\).
+Since \(0<\Delta_N<H_N-6=16/N+O(N^{-2})\) for \(N\ge6\),
+\begin{equation}\label{eq:deficit}
+ \int_0^\infty sR_s\,ds=\frac{m\pi^2}{24}\Delta_N n^3=O(n^2).
+\end{equation}
+All constants in this subsection are independent of the block and of \(n\).
+
+The signed measure \(\nu-an\rho\,dx\) has a cumulative function bounded
+in absolute value by \(m\). Immediately after a heavy site its value is
+\(m\), immediately after a light site it is \(a\), and it decreases by
+\(a\) across each gap. Integration by parts against the translated
+kernel, of total variation two, gives
+\[
+ \|u-an K_s*\rho\|_\infty\le2m,\qquad
+ Q_s=a^2n^2\langle\rho,K_s*\rho\rangle+O(n).
+\]
+For the second estimate integrate the potential difference against
+\(\nu+an\rho\,dx\), which has total variation \(O(n)\), and use symmetry.
+
+We need a bound that excludes loss of cubic mass on very short gaps.
+By H\"older's inequality and \(\int\rho^3=1\),
+\(\|u\|_\infty\le C(1+ns^{-2/3})\).
+For \(0<s\le c r_i^3\), the inequality \(t_i\le s/(2nr_i)\) gives
+\[
+ t_i\|u\|_\infty\le C\left(\frac{s}{nr_i}+
+                      \frac{s^{1/3}}{r_i}\right)
+ \le C(c+c^{1/3})\le a/2
+\]
+if \(c>0\) is sufficiently small, since \(r_i^2\le n\) and \(m\ge m_*\).
+The first square for that gap in~\eqref{eq:squares}, with its prefactor,
+is at least \(a^2/(4t_i)\ge a^2nr_i/(2s)\). Integrate each nonnegative
+term over its own range and sum to get
+\[
+ C n^2\ge\int_0^\infty sR_s\,ds
+ \ge c' n\sum_i r_i^4=c'n^2\int\rho^5
+\]
+for a fixed \(c'>0\).
+
+Next, \(1/t_i\ge 2/(sd_i)\) and \(\sum d_i^{-1}=n^2\int\rho^2\) imply
+\[
+ \frac{R_s}{a^2 n^2}\ge
+ \frac{2}{s}\int\rho^2-\langle\rho,K_s*\rho\rangle-C/n .
+\]
+Integrate against \(s\,ds\) up to \(T>0\) and discard the remaining
+nonnegative tail in~\eqref{eq:deficit}. Using
+\(\widehat K_s(\xi)=2s/(s^2+\xi^2)\) yields
+\begin{align}
+ \frac{m\pi^2 n\Delta_N}{24a^2}
+ &\ge E_T(\rho)-C T^2/n ,\label{eq:truncenergy}\\
+ E_T(\rho)
+ &=\int_0^T\left(2\int\rho^2-s\langle\rho,K_s*\rho\rangle\right)ds
+   =\frac1\pi\int |\xi|\arctan\frac{T}{|\xi|}\,
+                        |\widehat\rho(\xi)|^2\,d\xi .\notag
+\end{align}
+
+The step density can have infinite seminorm. Set \(T=n^{1/4}\), so
+\(E_T(\rho)\) stays bounded, and smooth with the Poisson kernel
+\(P_h(x)=h/[\pi(h^2+x^2)]\). The density \(g_n=P_{1/T}*\rho\) has mass
+one and Fourier multiplier \(e^{-|\xi|/T}\). For \(z>0\),
+\[
+ e^{-2z}\le\frac2\pi\arctan(1/z),\qquad
+ (1-e^{-z})^2\le C z\arctan(1/z).
+\]
+For the first inequality the logarithmic derivative on the right is
+\(-1/[(1+z^2)\arctan(1/z)]\ge-2\), and the limits agree at zero.
+Both estimates follow using \(\arctan(1/z)\ge\pi/4\) when \(z\le1\)
+and \(\arctan(1/z)\ge1/(2z)\) otherwise. Consequently
+\[
+ {\cal D}(g_n)\le2E_T(\rho),\qquad
+ \|g_n-\rho\|_2^2\le C E_T(\rho)/T.
+\]
+Both functions are bounded in \(L^5\), since convolution by \(P_{1/T}\)
+is a contraction. Interpolating with weights \(4/9,5/9\) between
+\(L^2,L^5\) gives \(\|g_n-\rho\|_3\to0\), so \(\int g_n^3\to1\).
+Now \({\cal D}(g_n)\ge I\int g_n^3\), \(a^2/m\to1\) and \(n/N\to1\).
+Thus~\eqref{eq:truncenergy} gives
+\(\liminf N\Delta_N\ge12I/\pi^2\).
+
+\subsection{The upper limit from quantile grids}
+
+For a one-species inverse-square sum, Stone, Anduaga and Xing
+\cite[eqs.~(97)--(105)]{sax} subtract the local singularity and obtain a
+cubic density term and a nonlocal correction in a hydrodynamic expansion.
+Here the two parities affect the local coefficient. We use a periodic
+subtraction to calculate the limit on trial grids, with the preceding
+uniform estimate handling arbitrary critical blocks.
+
+Let \(f_0\) be a smooth compactly supported probability density and set
+\[
+ f(x)=(1-\varepsilon)f_0(x)+\frac{\varepsilon}{\pi(1+x^2)}
+ \qquad(0<\varepsilon<1).
+\]
+Let \(X(t)\) be its quantile at \(0<t<1\) and
+\(r(t)=f(X(t))=1/X'(t)\). The function
+\(\theta(t)=1/2+\pi^{-1}\arctan X(t)\) defines a smooth increasing
+circle diffeomorphism with lift \(\theta(t+1)=\theta(t)+1\).
+In fact \(X=-\cot(\pi\theta)\), and the exact Cauchy tails give
+\(\theta=t/\varepsilon\) near zero and
+\(\theta=1+(t-1)/\varepsilon\) near one. In particular \(r\) extends
+smoothly and periodically with \(r(0)=0\).
+
+To separate the singular part of the pair kernel, put
+\[
+ K(t,v)=\frac{X'(t)X'(v)}{(X(t)-X(v))^2}
+ =\frac{\pi^2\theta'(t)\theta'(v)}
+        {\sin^2(\pi(\theta(t)-\theta(v)))},\qquad
+ K_0(t,v)=\frac{\pi^2}{\sin^2(\pi(t-v))}.
+\]
+The difference
+\[
+ K-K_0=\partial_t\partial_v
+ \log\frac{\sin(\pi(\theta(t)-\theta(v)))}{\sin(\pi(t-v))}
+\]
+is smooth on the two-dimensional torus and integrates to zero in either
+variable. Indeed, the sine ratio is positive and periodic, and extends
+smoothly across the diagonal with value \(\theta'(t)\). It follows that
+\begin{align*}
+ H(t,v)&=\frac1{(X(t)-X(v))^2}
+            -\tfrac12(r(t)^2+r(v)^2)K_0(t,v)\\
+       &=\tfrac12(r(t)^2+r(v)^2)(K-K_0)(t,v)
+            -\tfrac12(r(t)-r(v))^2 K(t,v)
+\end{align*}
+extends smoothly as well. The squared difference cancels the double pole.
+The first term in the second line has integral zero. Changing variables
+\(x=X(t),y=X(v)\) in the other gives
+\begin{equation}\label{eq:renmean}
+ \int_0^1\!\int_0^1 H(t,v)\,dt\,dv=-{\cal D}(f)/2 .
+\end{equation}
+
+Fix \(z>0\) and choose \(m>1\) by \(\delta(m)=z/N\).
+Take the \(N-1\) sites \(X(i/N)\), \(1\le i<N\), with heavy sites at
+odd indices. To sum on a complete grid include a light index zero only
+in the algebra, with inverse squared distance zero to every other site.
+Write \(q_i=a-(-1)^i b\) in this shifted indexing and \(r_i=r(i/N)\)
+for this calculation. The contribution of \(H\) to \(S_{N-1}/(mN^2)\) is
+\[
+ -\frac1{2mN^2}\sum_{i\ne j} q_i q_j H(i/N,j/N)
+ =-\frac{a^2}{2m}\int_0^1\!\int_0^1 H(t,v)\,dt\,dv+o(1)
+ \longrightarrow {\cal D}(f)/4 .
+\]
+Each of the four parity classes gives a Riemann sum with the same
+integral, and omitting the diagonal changes the normalized sum by \(O(1/N)\).
+
+For the remaining term put \(\beta_i=q_i^2/m\). The even nonzero
+offsets contribute \((N^2-4)/12\) to the sum of squared cosecants and
+the odd offsets contribute \(N^2/4\), by the identity in
+Section~\ref{sec:trim}. Thus this part of \(S_{N-1}/(mN^2)\) equals
+\[
+ -\frac{\pi^2}{2N^2}\sum_{i=0}^{N-1}r_i^2
+       \left[\beta_i\frac{N^2-4}{12}-\frac{N^2}{4}\right].
+\]
+Replacing \(\beta_i\) by its parity average \((6+z/N)/2\) costs \(O(1/N)\).
+Indeed, \(\sum(-1)^i r_i^2=O(1/N)\) since taking cyclic second differences
+multiplies the alternating sum by \(-4\) and each difference is \(O(N^{-2})\).
+The bracket after averaging is \(zN/24+O(1)\). Therefore
+\begin{equation}\label{eq:triallimit}
+ \frac{S_{N-1}}{mN^2}\longrightarrow
+ \frac{{\cal D}(f)}4-\frac{\pi^2 z}{48}\int f^3,
+ \qquad \int_0^1r(t)^2\,dt=\int f^3.
+\end{equation}
+If \(z>12{\cal D}(f)/(\pi^2\int f^3)\), the trial energy is eventually
+negative. Theorem~\ref{thm:main} implies \(N\Delta_N<z\) for those \(N\).
+Let \(z\) decrease to this bound and then let \(\varepsilon\downarrow0\).
+The Cauchy density has finite seminorm and cubic integral, so the quotient
+converges to that of \(f_0\). Taking the infimum proves~\eqref{eq:limit}.
+
+\subsection{Critical profiles and the two first periods}
+
+The matching limits in~\eqref{eq:truncenergy} and~\eqref{eq:limit}
+force \({\cal D}(g_n)\to I\). We show that no mass escapes after suitable
+translations. The functions \(g_n\) are bounded in \(H^{1/2}\) by the
+seminorm estimate and interpolation between \(L^1,L^3\).
+For fixed \(h>0\), \(v_n=g_n-P_h*g_n\) satisfies
+\(\|v_n\|_2^2\le C h{\cal D}(g_n)\) and
+\({\cal D}(|v_n|)\le{\cal D}(v_n)\le{\cal D}(g_n)\) by the Fourier
+multiplier and the difference formula. Applying~\eqref{eq:cubicfourier}
+to \(|v_n|\) gives \(\int |v_n|^3\le C h\).
+Choose \(h\) small enough that \(\|P_h*g_n\|_3\ge1/2\) for all large \(n\).
+Since \(P_h*g_n\) has mass one, its supremum is at least \(2^{-3/2}\).
+Translate so its value at zero exceeds \(1/4\). After passing to a
+subsequence, \(g_n\) converges weakly in \(H^{1/2}\) to some \(g\ne0\),
+as evaluation of \(P_h*g_n\) at zero pairs \(g_n\) with \(P_h\in L^2\).
+Local \(L^2\) compactness on bounded intervals~\cite[Theorem 7.1]{dpv}
+and a diagonal subsequence give almost everywhere convergence.
+
+Set \(A=\int g\), \(B=\int g^3\). Both are in \((0,1]\) by Fatou's
+lemma. With \(w_n=g_n-g\), we have
+\[
+ \int |w_n|\to 1-A,\qquad \int |w_n|^3\to1-B,\qquad
+ {\cal D}(g_n)={\cal D}(g)+{\cal D}(w_n)+o(1).
+\]
+These follow respectively by dominated convergence for \(\min(g_n,g)\),
+the Br\'ezis--Lieb lemma~\cite[Theorem 1]{bl}, and weak convergence
+in the quadratic form. For any nonzero nonnegative admissible function
+\(v\) of arbitrary mass, \({\cal D}(v)\ge I\int v^3/\int v\).
+If \(A<1\), applying this to \(g,|w_n|\) would give
+\[
+ 1\ge B/A+(1-B)/(1-A)>1 .
+\]
+Hence \(A=1\), and the bound \(I\int|w_n|^3\le \|w_n\|_1{\cal D}(|w_n|)\) with the bounded seminorm of
+\(|w_n|\) gives \(\int |w_n|^3\to0\). Thus \(B=1\) and
+\({\cal D}(g)=I\). The translated gap densities also converge to \(g\)
+in \(L^3\). After taking an almost everywhere convergent subsequence,
+equality of masses gives \(L^1\) convergence by the same minimum argument.
+This proves Corollary~\ref{cor:profile}.
+
+Finally \(N(H_N-6)\to16\), and \(\delta'(m_*)=1-m_*^{-2}>0\).
+The mean value theorem proves the stated charge gap.
+Both first periods tend to infinity as \(m\downarrow m_*\).
+For \(N=N_{\rm c}(m)\), Theorem~\ref{thm:main} gives
+\(\Delta_N<\delta(m)\le\Delta_{N-2}\) near the limit.
+For \(N=N_-(m)\), Proposition~\ref{prop:hessian} gives the same inequalities
+with \(H_N-6,H_{N-2}-6\). Multiplying by \(N\) and squeezing proves
+the three period limits in Theorem~\ref{thm:limit}.
+
 \section{Discussion}
 
 The fixed-period threshold separates the existence of a finite lower bound
@@ -937,6 +1317,14 @@ to the first mode in the cubic part of the energy. For \(N\ge8\), choosing
 its amplitude at order \(s^2\) makes the averaged fourth-order coefficient
 negative. The four-site cell has a family of global minimizers
 at \(m=8\), as the midpoint argument in Section~4.4 shows.
+
+Close to \(m_*\), the first collapsing period is asymptotically between
+\(75\%\) and \(82.7\%\) of the first period with a negative second
+variation. These are bounds on the limiting ratio only. The Gaussian
+gives a trial upper bound. The exact numerical value of the variational
+constant and uniqueness of the limiting profile up to translations at
+fixed normalization remain open here. The profiles describe critical
+open blocks. They do not describe a trajectory in time.
 
 The setting is a classical potential-energy problem without a minimum gap.
 The threshold concerns a fixed finite cell. Thermodynamic stability in the
@@ -1006,13 +1394,14 @@ python check\_finite\_cells.py\\
 python check\_six\_site.py\\
 python check\_six\_site\_endpoint.py\\
 python check\_all\_periods.py\\
-python check\_phase\_average.py
+python check\_phase\_average.py\\
+python check\_long\_period.py
 \end{quote}
 The scripts use only the Python standard library. The
 \nolinkurl{check_finite_cells.py} script independently checks the Fourier
 threshold formula and the signs at periods \(94\) and \(96\).
 The \nolinkurl{check_six_site.py} script checks the enclosure for \(\mu_2\).
-The \href{\repo/blob/d5de2144858c54c8bc7ae6345a7b6a99c2dfacce/check_six_site_endpoint.py}{six-site endpoint script} uses exact
+The \href{\repo/blob/a5667782769d2e6466cbbbe89bd051b35ee42062/check_six_site_endpoint.py}{six-site endpoint script} uses exact
 arithmetic in \(\mathbb{Q}(\sqrt{238})\) to check the derivatives in
 Proposition~\ref{prop:cubic} from all fifteen unordered pairs.
 The script \nolinkurl{check_all_periods.py} verifies the polynomial
@@ -1021,10 +1410,14 @@ rational arithmetic. The independent numerical check in
 \nolinkurl{check_phase_average.py} evaluates the fourth-order term using
 the periodic pair kernel at six selected periods. The proof of
 Proposition~\ref{prop:quartic} does not depend on numerical precision.
+The script \nolinkurl{check_long_period.py} checks~\eqref{eq:squares}
+on rational examples and the moment bound in Section~\ref{sec:continuum}.
+It also compares direct pair sums with a fixed trial profile prediction
+from~\eqref{eq:triallimit}. This check does not estimate the infimum.
 
 \paragraph{Research assistance.}
 OpenAI Codex contributed to the proofs, code and writing, including the
-nonlinear variations and the truncated cotangent construction.
+nonlinear variations, the cotangent construction and the continuum limit.
 The \href{https://github.com/orcarider7/paper-replication-lab/blob/main/REVIEW.md}{technical review record}
 describes the AI checks and their limits. This preprint has not undergone
 journal peer review.
@@ -1035,7 +1428,7 @@ No specific funding was received for this study.
 \paragraph{Competing interests.}
 The author declares no relevant financial or non-financial competing interests.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{bkn2020}
 L.~B\'etermin, H.~Kn\"upfer, and F.~Nolte,
@@ -1084,6 +1477,23 @@ On the optimality of the rock-salt structure among lattices with charge distribu
 A.~Giuliani, J.~L.~Lebowitz, and E.~H.~Lieb,
 Modulated phases of a one-dimensional sharp interface model in a magnetic field.
 \href{https://doi.org/10.1103/PhysRevB.80.134420}{\emph{Phys. Rev. B} \textbf{80}, 134420 (2009)}.
+
+\bibitem{sax}
+M.~Stone, I.~Anduaga, and L.~Xing,
+The classical hydrodynamics of the Calogero--Sutherland model.
+\href{https://arxiv.org/abs/0803.3735}{arXiv:0803.3735v2} (2008).
+
+\bibitem{dpv}
+E.~Di Nezza, G.~Palatucci, and E.~Valdinoci,
+Hitchhiker's guide to the fractional Sobolev spaces.
+\emph{Bull. Sci. Math.} \textbf{136}, 521--573 (2012).
+\href{https://arxiv.org/abs/1104.4345}{Preprint}.
+
+\bibitem{bl}
+H.~Br\'ezis and E.~Lieb,
+A relation between pointwise convergence of functions and convergence of functionals.
+\emph{Proc. Amer. Math. Soc.} \textbf{88}, 486--490 (1983).
+\href{https://sites.math.rutgers.edu/~brezis/PUBlications/99-journal.pdf}{Author's copy}.
 
 \bibitem{ruelle1970}
 D.~Ruelle, Superstable interactions in classical statistical mechanics.

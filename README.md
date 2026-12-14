@@ -2,9 +2,11 @@
 
 <a name="the-sharp-charge-ratio-threshold-for-alternating-riesz-chains"></a>
 
-**Yingbo Sun** ([orcarider7](https://github.com/orcarider7)) · [Preprint v0.5.0](https://github.com/orcarider7/alternating-riesz-chains/tree/v0.5.0) · 14 December 2026
+**Yingbo Sun** ([orcarider7](https://github.com/orcarider7)) · [Preprint v0.6.0](https://github.com/orcarider7/alternating-riesz-chains/tree/v0.6.0) · 14 December 2026
 
 How many sites must an alternating inverse-square chain contain before compression can drive its energy to $-\infty$? A cluster brings like charges and intervening unlike charges close together. Their attractive and repulsive energies grow at the same rate, so both the charge ratio and the size of the cluster matter.
+
+**How far apart are the two thresholds?** Let the charge ratio approach $3+2\sqrt2$ from above. The first period allowing collapse divided by the first period with a negative second variation at equal spacing converges. The limit is between $3/4$ and $3\sqrt3/(2\pi)$, or about **75% to 82.7%**. The proof identifies the limit by optimizing a density on the line. [Theorem 8 and Corollary 9](finite-period-collapse.pdf#page=14) · [Proof outline](#the-long-period-limit) · [Recompute the checks](check_long_period.py)
 
 **At every even period from six onward, local stability can coexist with collapse.** For each such period there is a range of charge ratios in which small changes of the equal gaps raise the energy, but compressing a suitably chosen block drives it to $-\infty$. One can even choose the ratio so that this is the first collapsing period. At the upper end of the coexistence range, equal spacing is a saddle. The proof uses a cubic term at six sites and a fourth-order test with a second harmonic at every longer period. [Theorem 7](finite-period-collapse.pdf#page=12) · [Nonlinear test](finite-period-collapse.pdf#page=10) · [Exact checks](check_all_periods.py)
 
@@ -12,7 +14,7 @@ How many sites must an alternating inverse-square chain contain before compressi
 
 [Full manuscript (PDF)](finite-period-collapse.pdf) · [LaTeX source](finite-period-collapse.tex) · [Reproduce the certificates](#reproducing-the-results) · [Literature and priority](PRIOR-ART.md) · [Citation information](CITATION.cff)
 
-**中文摘要**　把等距排列的间隙稍微调一调，能量就会上升。但把其中一段挤得足够紧，能量却可以降到负无穷。对固定长度的反平方交替粒子链，我们证明，从六点开始，每个偶数周期都有一段电荷比能让这两种现象同时出现，而且还能让它成为第一个可塌缩的周期。电荷比到达局部稳定的上界时，等距排列变成鞍点。六点用三阶项证明，八点及以上用带二次谐波修正的四阶项证明。电荷比固定为 6 时，首次塌缩发生在 78 点，直到 96 点才出现二阶变分为负的方向。
+**中文摘要**　把等距排列的间隙稍微调一调，能量就会上升。但把其中一段挤得足够紧，能量却可以降到负无穷。对固定长度的反平方交替粒子链，我们证明，从六点开始，每个偶数周期都有一段电荷比能让这两种现象同时出现，而且还能让它成为第一个可塌缩的周期。电荷比到达局部稳定的上界时，等距排列变成鞍点。六点用三阶项证明，八点及以上用带二次谐波修正的四阶项证明。电荷比固定为 6 时，首次塌缩发生在 78 点，直到 96 点才出现二阶变分为负的方向。新稿第 7 节证明，当电荷比从上方趋近 $3+2\sqrt2$ 时，两个首次周期的比值有极限，介于 75% 和约 82.7% 之间。临界粒子块经过缩放和平移，可以选出一列密度收敛到连续问题的最优形状。形状是否唯一、比值的精确数值是多少，仍需研究。
 
 ## Model and theorem
 
@@ -96,6 +98,23 @@ $$
 
 The left endpoint still has a finite global minimum. At the right endpoint the Hessian is positive semidefinite but small displacements can lower the energy. To show the interval is nonempty, a construction with rational positions covers $6\le N\le42$. Removing eight sites from a larger cotangent grid gives a negative block at $m_{\mathrm H}(N)$ for every even $N\ge44$. [Proof outline](inverse-square.md#the-two-thresholds) · [Six-site endpoint](six-site-threshold.md#local-stability-and-the-cubic-test) · [Full proofs, §§6.3–6.4](finite-period-collapse.pdf#page=10)
 
+## The long-period limit
+
+Write $\delta(m)=m+1/m-6$. At period $N=2k+2$, the collapse threshold satisfies $N\delta(\mu_k)\to\Gamma$, while the local Hessian threshold satisfies $N(H_N-6)\to16$. The two first periods grow like $\Gamma/\delta(m)$ and $16/\delta(m)$ as $m$ decreases to $3+2\sqrt2$ from above. The bounds on their limiting ratio concern this regime only. The finite example $78/96$ follows separately from integer certificates.
+
+For nonnegative probability densities on the line with finite numerator and finite cubic integral, the coefficient is
+
+$$
+\Gamma=\frac{12}{\pi^2}\inf_f
+\frac{\displaystyle\iint_{\mathbb R^2}\frac{(f(x)-f(y))^2}{(x-y)^2}\,dx\,dy}
+{\displaystyle\int_{\mathbb R}f(x)^3\,dx},
+\qquad 12\le\Gamma\le\frac{24\sqrt3}{\pi}.
+$$
+
+- **Lower bound for all critical blocks.** Spread equal mass on each gap and rescale to make the cubic integral one. Completing squares for an exponential kernel bounds the fifth moment of these densities and controls the fractional energy after smoothing. This prevents very short gaps from carrying unaccounted cubic mass. [§§7.2–7.3](finite-period-collapse.pdf#page=15)
+- **Matching upper bound.** Place the $N-1$ sites at successive quantiles of a smooth density. Subtract the singular part of the pair sum, average the four parity classes and then optimize the shape. The standard Gaussian alone gives the displayed upper bound. [§7.4](finite-period-collapse.pdf#page=17)
+- **Shape at the threshold.** Any sequence of normalized zero-energy critical blocks has a translated subsequence whose gap densities converge in both $L^1$ and $L^3$ to a minimizer. This leaves uniqueness unsettled. The result describes static configurations. [§7.5](finite-period-collapse.pdf#page=18)
+
 ## Collapse beyond the threshold
 
 For general $p>1$, equal spacing uniquely minimizes the energy up to translation at every positive density and every even period exactly when
@@ -134,6 +153,7 @@ python check_six_site.py
 python check_six_site_endpoint.py
 python check_all_periods.py
 python check_phase_average.py
+python check_long_period.py
 python check_finite_cells.py
 python verify.py
 ```
@@ -144,18 +164,19 @@ python verify.py
 - `check_six_site_endpoint.py` checks the negative five-site block at $m=15/2$, the Hessian margins at periods six and eight, and all 15 unordered pairs at the six-site Hessian threshold. The sign of the third derivative is certified using arithmetic in $\mathbb{Q}(\sqrt{238})$ after a positive rescaling.
 - `check_all_periods.py` compares all 27 coefficients of the quartic numerator identity, evaluates the 19 small open blocks with exact fractions and checks the large-period loss bound.
 - `check_phase_average.py` uses all unordered pairs of the periodic kernel at six periods, including eight. This floating-point comparison tests the formula independently of the polynomial reduction.
+- [check_long_period.py](check_long_period.py) checks 48 rational instances of the exponential identity and the tent integral $9/16$. Direct sums on grids of 32 through 1,024 sites test a fixed Gaussian–Cauchy mixture. The scaled root goes from 15.488177 to 14.426712, approaching the trial prediction 14.395887. This nonoptimal trial has its own coefficient, larger than the upper bound on $\Gamma$.
 - `check_finite_cells.py` checks the four-site identity, the Hessian thresholds, and the cotangent and rational collapse witnesses. `verify.py` evaluates the gap bound on examples and checks the exact cutoff for uniform compression. [Hessian and trial configurations](inverse-square.md) · [All-period calculations](all-period-riesz.md#how-large-must-a-uniformly-compressed-block-be)
 
 The optional flow generator uses SciPy. Run `python generate_flow.py alternative.json` for the fixed-ratio reference, or `python generate_flow.py alternative.json --reference charge-windows/open-75.json.gz` for one of the variable-ratio references. The stored certificates can be verified independently of how the reference positions and flows were generated. [Flow generator](generate_flow.py)
 
 ## Credit and version history
 
-OpenAI Codex contributed to the proofs, verification code and writing. The [technical review record](https://github.com/orcarider7/paper-replication-lab/blob/main/REVIEW.md#all-even-periods-14-december-2026) documents the AI checks. This preprint has not undergone journal peer review.
+OpenAI Codex contributed to the proofs, verification code and writing. The [technical review record](https://github.com/orcarider7/paper-replication-lab/blob/main/REVIEW.md#long-period-limit-14-december-2026) documents the AI checks. This preprint has not undergone journal peer review.
 
 **Suggested citation**
 
-Sun, Yingbo (2026). *Finite-period collapse thresholds for alternating inverse-square particle chains*. [Preprint, version 0.5.0](https://github.com/orcarider7/alternating-riesz-chains/blob/v0.5.0/finite-period-collapse.pdf).
+Sun, Yingbo (2026). *Finite-period collapse thresholds for alternating inverse-square particle chains*. [Preprint, version 0.6.0](https://github.com/orcarider7/alternating-riesz-chains/blob/v0.6.0/finite-period-collapse.pdf).
 
 [Fixed-ratio review record](collapse-onset.md#verification-and-credit) · [Variable-ratio review record](collapse-ladder.md#attribution-and-checks) · [Citation metadata](CITATION.cff)
 
-The [six-site version](https://github.com/orcarider7/alternating-riesz-chains/tree/v0.4.0) left the longer-period endpoints open. The current [manuscript](finite-period-collapse.pdf) presents the finite-cell theorem, the local-stability calculation and the certificate method together with their literature context. The earlier [fixed-ratio cutoff PDF](first-collapse.pdf) and [finite-threshold account PDF](finite-collapse-thresholds.pdf) record the original stages, including the algebraic six-site threshold treated in a [separate proof note](six-site-threshold.md). The [priority record](PRIOR-ART.md#search-record-and-limits) links to the dated releases and pinned source versions. [Companion replication studies](https://github.com/orcarider7/paper-replication-lab)
+The [six-site version](https://github.com/orcarider7/alternating-riesz-chains/tree/v0.4.0) left the longer-period endpoints open. The [all-period version](https://github.com/orcarider7/alternating-riesz-chains/tree/v0.5.0) settled those endpoints. The current [manuscript](finite-period-collapse.pdf) adds the limiting period ratio and critical density profiles. The earlier [fixed-ratio cutoff PDF](first-collapse.pdf) and [finite-threshold account PDF](finite-collapse-thresholds.pdf) record the original stages, including the algebraic six-site threshold treated in a [separate proof note](six-site-threshold.md). The [priority record](PRIOR-ART.md#search-record-and-limits) links to the dated releases and pinned source versions. [Companion replication studies](https://github.com/orcarider7/paper-replication-lab)

@@ -2,6 +2,8 @@
 
 Research note · Yingbo Sun (orcarider7), repository maintainer · 26 November 2026. [Main manuscript](README.md) · [Finite-threshold PDF](finite-collapse-thresholds.pdf) · [Six-site formula](six-site-threshold.md) · [Charge intervals near six](charge-windows/README.md)
 
+**Long-period update, 14 December 2026.** The [full preprint, §7](finite-period-collapse.pdf#page=14) now identifies the leading correction to the limit proved here. For $N=2k+2$, the quantity $N(\mu_k+1/\mu_k-6)$ converges to a variational constant between $12$ and $24\sqrt3/\pi$. [Derivation and numerical checks](README.md#the-long-period-limit)
+
 Fix heavy charge $m\ge1$, light charge $-1$, and interaction $-q_iq_j/r^2$. For $k\ge1$ write $S_{2k+1}(x;m)$ for the once-counted open energy of $2k+1$ strictly ordered sites beginning and ending with a heavy. Define
 $$
 \mu_k=\inf\{m\ge1:\ S_{2k+1}(x;m)<0\ \text{for some }x\},\qquad \mu_0=+\infty .

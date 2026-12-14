@@ -13,6 +13,7 @@ Initial search 26 November 2026. Latest targeted follow-up 14 December 2026. Rep
 6. In this inverse-square model six is the smallest even period at which collapse can coexist with a strict local minimum at equal spacing modulo translation. At the six-site Hessian threshold the uniform configuration is a saddle. [Corollary 4 and Proposition 5](finite-period-collapse.pdf#page=9) · [Check all 15 pairs](check_six_site_endpoint.py)
 
 7. For every even period $N=2k+2\ge6$ the collapse threshold $\mu_k$ is strictly smaller than the local threshold $m_{\mathrm H}(N)$. At that local threshold equal spacing is a saddle. The proof for $N\ge8$ uses a second harmonic correction and an averaged fourth-order coefficient. [Proposition 6](finite-period-collapse.pdf#page=10) · [Theorem 7](finite-period-collapse.pdf#page=12)
+8. [Theorem 8 and Corollary 9](finite-period-collapse.pdf#page=14) describe the first-order large-period correction to the inverse-square collapse ratio, the asymptotic separation from the first negative second variation, and subsequential convergence of normalized critical profiles.
 
 ## Closest results
 
@@ -53,6 +54,17 @@ We searched the web, arXiv and public GitHub discussions with combinations of �
 - The upstream [six-site Gaussian study](https://github.com/xiujiang4/alternating-particle-chains/pull/4) already distinguishes local stability from a lower-energy competitor. The [Gaussian threshold note](https://github.com/xiujiang4/alternating-particle-chains/pull/10) gives nonlinear descent at an infinite-chain threshold. A [finite Gaussian study](https://github.com/xiujiang4/alternating-particle-chains/pull/9) treats a finite infimum approached by neutral pairs. These precedents rule out presenting the distinction between local and global behavior, or the idea of testing higher variations, as new in general.
 
 We did not locate the same all-period comparison or the same nonlinear classification for the unequal-charge inverse-square chain in these sources. This targeted search leaves priority unresolved. In particular, a more general result on singular trigonometric potentials might imply one of the claims without using the terminology of alternating chains.
+
+## Long-period limit, 14 December 2026
+
+The [previous version](https://github.com/orcarider7/alternating-riesz-chains/tree/v0.5.0) proves strict separation at each even period from six onward. The local coefficient 16 follows immediately from its explicit Hessian formula. The new question is whether optimizing the open block gives a definite leading coefficient for collapse, and whether critical configurations approach optimizers of the limiting problem.
+
+- [Bétermin, Knüpfer and Nolte](https://doi.org/10.1007/s10955-020-02603-2) give the underlying alternating-chain model. The [Jiang draft](https://github.com/xiujiang4/alternating-particle-chains) supplies the periodic exponential comparison. Section 7.2 retains the two exterior terms of the finite open chain and uses the full squared remainder to control concentration.
+- The appearance of a cubic density and a nonlocal correction has a precedent. See the [Calogero hydrodynamics of Abanov and Wiegmann](https://arxiv.org/abs/cond-mat/0504041) and in particular [Stone, Anduaga and Xing, equations (97)–(105)](https://arxiv.org/pdf/0803.3735#page=19). The latter subtract a singularity in a one-species inverse-square sum. Our calculation keeps both charge parities, tunes the local coefficient at order $1/N$, and matches a trial-grid limit with a bound for arbitrary critical blocks.
+- [Petrache and Serfaty](https://arxiv.org/abs/1409.7534) study next-order asymptotics for confined repulsive Riesz gases in a different exponent range. The present exponent is two in dimension one and the interaction changes sign.
+- Local compactness and integral splitting use [Di Nezza, Palatucci and Valdinoci, Theorem 7.1](https://arxiv.org/abs/1104.4345) and [Brézis and Lieb, Theorem 1](https://sites.math.rutgers.edu/~brezis/PUBlications/99-journal.pdf). We use these established tools to prove that the gap densities converge along translated subsequences. No priority claim is made for the underlying interpolation problem or for the method of singularity subtraction.
+
+The follow-up compared public papers, arXiv results and the upstream GitHub material using combinations of alternating particle chains, unequal charges, collapse, finite-size corrections, inverse-square sums, Calogero hydrodynamics, fractional Nash and Gagliardo–Nirenberg inequalities. No matching identification of the alternating-chain collapse coefficient and limiting critical profiles was located in this search. Different terminology or inaccessible results could change that assessment. The coefficient has a variational characterization and explicit bounds. No exact optimizer or uniqueness claim is made.
 
 ## Search record and limits
 
