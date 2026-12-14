@@ -49,6 +49,10 @@ Small positive and negative displacements therefore give energies on opposite si
 
 Run `python check_six_site_endpoint.py` from the repository root. Only the displayed approximations use floating point. The algebraic certificate below locates the lower endpoint $\mu_2$.
 
+## Extension to longer periods
+
+For every even $N\ge8$, the collapse threshold also lies strictly below the local threshold. At the latter, the proof adds a second harmonic to the displacement and finds a negative fourth-order coefficient after averaging over phase. The cubic calculation above is specific to six sites. [Comparison of thresholds](inverse-square.md#the-two-thresholds) · [Proposition 6 and Theorem 7](finite-period-collapse.pdf#page=10)
+
 ## Reduction to five sites
 
 For a heavy-ended open block of five sites, let $R$ be the sum of the inverse squares of the mixed-pair distances, $H$ the corresponding heavy-pair sum, and $L$ the light-pair sum. The open energy counted once is $S_5=mR-m^2H-L$. Cutting the periodic chain across its largest gap leaves an open chain of six sites, with one heavy and one light end. The remaining periodic terms are uniformly bounded at fixed cell length. This is the [same cut used for the ratio-six result](collapse-onset.md#1-reduction-to-an-open-chain).

@@ -15,11 +15,11 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\repo}{https://github.com/orcarider7/alternating-riesz-chains}
-\newcommand{\snapshot}{\repo/tree/a9385bce92ffab0798ab836f1983ef2ab28d41fa}
+\newcommand{\snapshot}{\repo/tree/d5de2144858c54c8bc7ae6345a7b6a99c2dfacce}
 
 \title{Finite-period collapse thresholds for alternating inverse-square particle chains}
 \author{Yingbo Sun (\href{https://github.com/orcarider7}{orcarider7})\\[3pt]\small Independent Researcher}
-\date{13 December 2026}
+\date{14 December 2026}
 
 \begin{document}
 \maketitle
@@ -31,10 +31,12 @@ precisely when some open block of \(2k+1\) sites with heavy endpoints has
 negative energy. The critical charge ratios decrease strictly from \(8\)
 to \(3+2\sqrt2\). Every even period from four onward is the first to
 collapse on a nonempty interval of ratios. At each finite threshold the
-periodic energy still attains its minimum. Six is the smallest even period
-at which collapse can coexist with strict local minimality of the equally
-spaced state modulo translation. At the six-site Hessian threshold,
-an explicit cubic variation yields a saddle. At \(m=6\), exact certificates
+periodic energy still attains its minimum. For every even period of at least six sites,
+the collapse threshold lies strictly below the charge ratio at which
+equal spacing loses strict local minimality modulo translation. At the
+latter threshold equal spacing is a saddle. A cubic variation proves
+this for six sites, and a second harmonic correction gives fourth-order
+descent for every longer period. At \(m=6\), exact certificates
 locate the first collapse at period \(78\), while the first negative
 second variation occurs at period \(96\).
 \end{abstract}
@@ -60,10 +62,16 @@ every even period. The critical charge ratios decrease strictly to
 \(3+2\sqrt{2}\). As a result, every even cell size from four onward occurs as
 the first to collapse for a nonempty interval of ratios. The comparison with
 the Hessian at equal spacing separates two effects within the same model.
-Six sites already suffice for collapse while equal spacing remains a strict
-local minimum. At the charge ratio where the six-site Hessian first acquires
-a nontranslation zero mode, a cubic variation resolves the remaining
-stability question. At \(m=6\), period \(78\) already permits collapse, while the uniform
+For every even period of at least six sites there is an interval
+of ratios on which the energy is unbounded below although equal spacing
+is a strict local minimum modulo translation. Theorem~\ref{thm:coexist}
+locates this interval and shows that it overlaps the range in which the
+given period is the first to collapse. Its upper endpoint requires a
+nonlinear test. There the Hessian has a nontranslation zero mode, and
+Propositions~\ref{prop:cubic} and~\ref{prop:quartic} show that the
+uniform state is a saddle.
+
+At \(m=6\), period \(78\) already permits collapse, while the uniform
 configuration remains a strict local minimum modulo translation through
 period \(94\). Its first negative second variation is at period \(96\).
 The lower certificate at \(76\) controls every ordered configuration and the
@@ -121,8 +129,12 @@ documents the search for an equivalent finite-period criterion.
 
 The threshold argument uses open chains, convexity and a comparison with
 collision limits. The stability test uses a two-site Fourier decomposition
-and, at the six-site endpoint, differentiation of the periodic kernel.
-The large-period examples use integer inequalities. A numerical search
+and higher variations at the Hessian threshold. For periods of eight or
+more sites we optimize a second harmonic correction after averaging over
+the phase of a zero mode. To compare the two thresholds we construct
+negative blocks using rational positions for the small cells and a
+truncated cotangent grid for all larger cells. The examples near charge
+ratio six use integer inequalities. A numerical search
 provided candidate configurations and flows. The proofs use only the
 verified inequalities and the explicit positions given below.
 
@@ -482,7 +494,11 @@ well, and the final sign checks only use integers. Theorem~\ref{thm:main} then
 gives first collapsing periods \(80,78,76\) at ratios \(5.995,6,6.002\),
 respectively.
 
-\section{Local stability at the first collapsing period}\label{sec:local}
+\section{Local stability and collapse}\label{sec:local}
+
+We first locate the loss of positive definiteness at equal spacing, with
+translations removed. We then classify the degenerate endpoint and compare
+it with the collapse threshold of Theorem~\ref{thm:main}.
 
 \begin{proposition}\label{prop:hessian}
 For even \(N\ge4\) set
@@ -542,7 +558,7 @@ At \(t=0\) the eigenvalues are \(0\) and \(2m\); the zero is the common
 translation. For \(N=2\) this is the only block. For positive \(t\) the
 bracket is increasing in \(t\in[0,1/2]\), so its sign at \(t=2/N\)
 determines semidefiniteness. At equality the Hessian alone does not settle
-local minimality. We resolve this case below for \(N=6\). Under strict inequality the Hessian is
+local minimality. We resolve equality below for every even \(N\ge6\). Under strict inequality the Hessian is
 positive definite on the translation-free subspace. Conversely a negative
 eigenvalue yields a decreasing perturbation that preserves strict ordering.
 
@@ -650,6 +666,253 @@ Theorem~\ref{thm:main}, six sites permit collapse exactly when
 the stated open interval.
 \end{proof}
 
+\subsection{Nonlinear instability at every longer-period endpoint}\label{sec:quartic}
+
+For even \(N\ge4\) write \(m_{\rm H}(N)\) for the larger root of
+\(m+m^{-1}=H_N\). We continue to work at fixed cell length. At six sites
+a cubic term gave descent. For longer periods we allow a second harmonic
+of order two in the displacement and examine the fourth-order term.
+
+\begin{proposition}\label{prop:quartic}
+For every even \(N\ge8\) and \(m=m_{\rm H}(N)\), equal spacing is a saddle
+modulo translations.
+\end{proposition}
+
+\begin{proof}
+Use units in which the spacing is one and \(L=N\). Put \(t=2/N\) and set
+\[
+ u(z)=z(1-z),\quad H(z)=6+8u(z)+2u(z)^2,\quad
+ e(z)=2u(z)^2,\quad c(z)=1-6z^2+4z^3.
+\]
+Unmarked \(u,H,e,c\) denote evaluation at \(t\). Thus \(H=m+m^{-1}\).
+In the notation of Proposition~\ref{prop:hessian}, \(c=1-d\) and
+\[
+ M(z)=\begin{pmatrix}m-m^2e(z)&-mc(z)\\-mc(z)&m-e(z)\end{pmatrix}.
+\]
+The kernel of \(M(t)\) has amplitudes \(a=(1,b)\), where
+\[
+ b=\frac{mc}{m-e}=\frac{1-me}{c}>0.
+\]
+For a real vector \(B=(B_0,B_1)^{\mathsf T}\), read amplitude indices
+modulo two. Consider the ordered paths, for small \(|s|\),
+\[
+ \psi_j=\pi tj+\phi,\qquad
+ x_j(s)=j+s a_j\cos\psi_j+\pi s^2 B_j\sin(2\psi_j).
+\]
+Stationarity and the kernel condition eliminate the linear and quadratic
+terms. For each separation the cubic term has only harmonics one and
+three in \(\psi_j\), from the cube of the first mode and its product with
+the second. Both sum to zero on each sublattice of \(N/2\ge4\) sites.
+We find a single \(B\) for which the fourth-order coefficient averaged over
+\(\phi\in[0,2\pi]\) is negative. At some fixed phase it is therefore
+negative and the energy decreases for small nonzero \(s\). The relative
+displacement mode at frequency zero gives an increase.
+
+\paragraph{Averaging the pair expansion.}
+Write the energy as \(-2/N\) times the sum of \(q_jq_{j+n}/(x_{j+n}-x_j)^2\)
+over \(0\le j<N\), \(n\ge1\). For a pair write
+\(x_{j+n}-x_j=n+sv+\pi s^2 w\). The order-four coefficient of
+\(-2(n+sv+\pi s^2 w)^{-2}\), divided by \(2\pi^6\), is
+\[
+ -\frac{3w^2}{(\pi n)^4}+\frac{12v^2w}{(\pi n)^5}
+             -\frac{5v^4}{(\pi n)^6}.
+\]
+For fixed \(B\), displacements and their derivatives are uniformly bounded
+for \(|s|\) small, and pair distances are at least \(n/2\). Summable bounds
+on the Taylor terms and remainder justify summation and integration.
+
+Let \(\xi=\pi tn\), \(Z=a_{j+n}e^{\mathrm i\xi}-a_j\) and
+\(Y=B_{j+n}e^{2\mathrm i\xi}-B_j\).
+Then \(v=\operatorname{Re}(Ze^{\mathrm i\psi_j})\) and
+\(w=\operatorname{Im}(Ye^{2\mathrm i\psi_j})\).
+Keeping the constant Fourier terms in the continuous phase average yields
+\[
+ \langle w^2\rangle=\tfrac12|Y|^2,\quad
+ \langle v^2w\rangle=\tfrac14\operatorname{Im}(Y\overline Z^{\,2}),\quad
+ \langle v^4\rangle=\tfrac38|Z|^4.
+\]
+In particular the mixed term uses
+\[
+ \operatorname{Im}(Y\overline Z^{\,2})
+ =(B_{j+n}a_j^2+B_j a_{j+n}^2)\sin(2\xi)
+ -2a_j a_{j+n}(B_j+B_{j+n})\sin\xi .
+\]
+At \(N=8\), a fourth harmonic may survive a discrete average over one
+sublattice. Its integral over \(\phi\) at each fixed site is still zero.
+
+\paragraph{Summing the two parities.}
+On \(0\le z\le2\), integrating the fourth-power cosine sum twice gives
+\[
+ F_6(z)=\sum_{n\ge1}\frac{1-\cos(\pi nz)}{(\pi n)^6}
+ =\frac{z^2}{180}-\frac{z^4}{144}+\frac{z^5}{240}-\frac{z^6}{1440}.
+\]
+Use \(G(z)=F_6(2z)/64\), \(O_6(z)=F_6(z)-G(z)\) on \(0\le z\le1\)
+for even and odd separations, and \(J(f)=2f(t)-f(2t)/2\). Put
+\[
+ A=G'(2t)-2G'(t),\qquad C=O_6'(2t),\qquad D=O_6'(t).
+\]
+The derivatives give the sine sums with denominator \((\pi n)^5\).
+For even \(n\), \(|Z|^2=2a_j^2(1-\cos\xi)\). For odd \(n\),
+\(|Z|^2=(1-b)^2+2b(1-\cos\xi)\). The identity
+\((1-\cos\xi)^2=2(1-\cos\xi)-(1-\cos(2\xi))/2\)
+and the odd sum \(F_6(1)/2=1/960\) now give the averaged coefficient
+in the same normalization,
+\begin{equation}\label{eq:avg}
+ \mathcal A(B)=\tfrac1{64}B^{\mathsf T}M(2t)B+
+                 \lambda^{\mathsf T}B+\tfrac{15}{8}Q ,
+\end{equation}
+where
+\begin{align*}
+ \lambda&=3\begin{pmatrix}
+ m^2 A-m(b^2C-2bD)\\ b^2 A-m(C-2bD)
+ \end{pmatrix},\\
+ Q&=m\left[\frac{(1-b)^4}{960}+4b(1-b)^2O_6(t)+4b^2J(O_6)\right]
+       -2(m^2+b^4)J(G).
+\end{align*}
+Here the quadratic factor uses the odd sum \(1/96\) for the denominator
+\((\pi n)^4\) and weight \(1/2\) for each starting parity.
+
+\paragraph{Sign after the second harmonic correction.}
+Since \(t<2t\le1/2\), \(M(2t)\) is positive definite. Minimizing
+\eqref{eq:avg} gives \(B=-32M(2t)^{-1}\lambda\). Define
+\[
+ P(t)=1+3t+16t^2+4t^3-40t^4+12t^5+14t^6-6t^7 .
+\]
+The minimum is
+\begin{equation}\label{eq:quartic}
+ \frac{15Q}{8}-16\lambda^{\mathsf T}M(2t)^{-1}\lambda
+ =-\frac{mb^2 t^5(1-t)^3(2+u)^2P(t)}
+ {64(1+2u)^2(1-3t)(4+3t-5t^2)} .
+\end{equation}
+For clarity, the following reduction verifies the factorization without
+radicals. Write \(e_2=e(2t),\,c_2=c(2t)\),
+\(K=M(2t)/m\), and \(\delta=\det K=e_2[H(2t)-H]\).
+Using \(bc=1-me\) and \(c/b=1-e/m\), set
+\begin{align*}
+ T&=2-eH-2c,\qquad p=A+eC,\qquad r=-eA-C+2cD,\\
+ q&=\frac{c^2 Q}{mb^2}
+   =\frac{T^2}{960}+4cT O_6(t)+4c^2J(O_6)
+     -2[H(1+e^2)-4e]J(G).
+\end{align*}
+Then \(c\lambda/(3mb)=(pm+r,p/m+r)^{\mathsf T}=:v_0\). In particular
+\begin{align*}
+ \ell_0=v_0^{\mathsf T}\operatorname{adj}(K)v_0
+ &=p^2(H^2-2)+2prH+2r^2-e_2[(p^2+r^2)H+4pr]\\
+ &\quad+2c_2(p^2+prH+r^2).
+\end{align*}
+Expanding these polynomials yields
+\begin{align*}
+ \delta&=16t^3(1-2t)^2(1-3t)(4+3t-5t^2),\\
+ 15q\delta/8-144\ell_0
+ &=-t^8(2+u)^2(1-t)^3(1-2t)^4P(t)/4.
+\end{align*}
+Multiplying the second identity by \(mb^2/(c^2\delta)\) and using
+\(c=(1-2t)(1+2u)\) gives~\eqref{eq:quartic}. Both polynomial identities
+can also be checked coefficient by coefficient with
+\nolinkurl{check_all_periods.py}. On \(0<t\le1/4\) both
+\(16t^2-40t^4\) and \(14t^6-6t^7\) are positive. Thus \(P(t)>0\),
+and the negative sign in~\eqref{eq:quartic} proves the assertion.
+\end{proof}
+
+\subsection{Comparison with collapse at every period}\label{sec:trim}
+
+\begin{theorem}\label{thm:coexist}
+For every \(N=2k+2\ge6\), the collapse and local stability thresholds satisfy
+\[
+ \mu_k<m_{\rm H}(N).
+\]
+At this period collapse and strict local minimality of equal spacing modulo
+translation coexist exactly when \(\mu_k<m<m_{\rm H}(N)\). Moreover, each
+such \(N\) is the \emph{first} collapsing period while equal spacing is still
+strictly locally minimizing on the nonempty open interval
+\[
+ \mu_k<m<\min\{\mu_{k-1},m_{\rm H}(N)\}.
+\]
+\end{theorem}
+
+\begin{proof}
+We construct a negative open block of \(N-1\) sites at or below
+\(m=m_{\rm H}(N)\). Theorem~\ref{thm:main} then gives the strict comparison.
+
+\paragraph{Nineteen finite cases.}
+For \(N=6,8,\ldots,42\) let \(m_0=H_N-1/5\).
+Since \(H_N>6\), \(m_0>5\) and \(m_0+1/m_0<H_N\), so \(m_0<m_{\rm H}(N)\).
+Use heavy coordinates \(2z_j+z_j^3\) at \(z_j=2j/k-1\), \(0\le j\le k\),
+and put one light at each intervening midpoint. These ordered rational
+blocks give \(S_{N-1}(x;m_0)<-2/5\) in all nineteen cases.
+For reproducibility the entire finite calculation is as follows, with
+all operations over the rationals.
+\begin{quote}
+\begin{tabbing}
+\quad\=\quad\=\quad\=\kill
+For \(k=2,\ldots,20\) set \(N=2k+2\), \(m_0=H_N-1/5\).\\
+\>For \(j=0,\ldots,k\) set \(x_{2j}=2(2j/k-1)+(2j/k-1)^3\), \(q_{2j}=m_0\).\\
+\>For \(j=0,\ldots,k-1\) set \(x_{2j+1}=(x_{2j}+x_{2j+2})/2\), \(q_{2j+1}=-1\).\\
+\>Record \(\displaystyle -\sum_{0\le i<j\le 2k}q_iq_j/(x_j-x_i)^2\).
+\end{tabbing}
+\end{quote}
+The largest recorded value is \(-95807/218700\), at \(k=2\).
+The script \nolinkurl{check_all_periods.py} evaluates precisely these sums.
+
+\paragraph{A trimmed cotangent grid for \(N\ge44\).}
+Keep the charge ratio \(m=m_{\rm H}(N)\) fixed. Set \(R=N+8\), \(P=R/2\)
+and \(y_i=-\cot(\pi i/R)\) for \(1\le i<R\), with heavy sites at odd
+indices. The pole \(i=0\) is omitted. Denote the open energy of the \(R-1\)
+sites by \(S^{\rm full}\).
+
+To compute the sums, put \(z_i=\sin^2(\pi i/R)\). The inverse squared
+distance between two sites is \(z_i z_j\csc^2(\pi(i-j)/R)\).
+For a grid of \(d\) angles spaced by \(\pi/d\), the sum from a site with
+weight \(z_i\) to all other sites of that grid is
+\[
+ W_i(d)=z_i\left[(d-1)+\frac{(d-1)(d-5)}{3}z_i\right].
+\]
+Expand \(\sin^2(\pi i/R+\pi j/d)\) and pair \(j\) with \(d-j\) to cancel
+the mixed term. For the remaining terms use
+\(\sum_{j=1}^{d-1}\csc^2(\pi j/d)=(d^2-1)/3\). This identity follows
+by differentiating the cotangent multiplication formula and taking
+the limit at zero.
+A pole can be included with weight zero. Since
+\(\sum z_i=d/2\) and \(\sum z_i^2=3d/8\) for \(d\ge3\),
+the unordered sum is \(U(d)=d(d-1)^2/16\).
+
+Use \(d=P\) for either parity and \(d=R\) for all sites. Then
+\begin{align*}
+ -S^{\rm full}/m
+ &=(m+m^{-1}+2)U(P)-U(R)\\
+ &=\frac R{128}\big[(R-2)^2 H_N-2R(3R-4)\big] > R/2.
+\end{align*}
+The charge enters through \(m+1/m=H_N\) even on the larger auxiliary
+grid. The bracket equals
+\(64+256/N-1216/N^2-768/N^3+1152/N^4>64\) for \(N\ge44\).
+
+Keep only \(5\le i\le R-5\), which gives \(N-1\) sites with heavy ends.
+Removing repulsive pairs lowers the energy. For an upper bound on its
+increase we may count each lost attraction at both removed endpoints
+when both are removed. For \(r=\min(i,R-i)\le4\), the inequality
+\(z_i<10r^2/R^2\) gives
+\[
+ W_i(P)<\frac{5r^2}{R}+\frac{100r^4}{12R^2}.
+\]
+In the energy divided by \(m\), the weights are \(m<8\) for odd \(r\)
+and \(1/m<1\) for even \(r\). Here \(m<8\) follows from \(H_N<H_4\).
+Put \(w_1=w_3=8\) and \(w_2=w_4=1\).
+Over both ends, the loss of attraction divided by \(m\) is less than
+\[
+ 2\sum_{r=1}^4 w_r
+ \left(\frac{5r^2}{R}+\frac{100r^4}{12R^2}\right)
+ <\frac{1000}{R}+\frac{15500}{R^2}<\frac R2 .
+\]
+The last inequality holds at \(R=52\) with margin \(701/676\) and improves
+as \(R\) increases. The retained block therefore has negative energy.
+
+This proves \(\mu_k<m_{\rm H}(N)\) in both ranges.
+Propositions~\ref{prop:hessian}, \ref{prop:cubic} and~\ref{prop:quartic}
+give the exact local classification. Intersecting with the collapse range
+in Theorem~\ref{thm:main} gives the coexistence interval. Since
+\(\mu_k<\mu_{k-1}\), the stated interval for a first collapse is also nonempty.
+\end{proof}
+
 \section{Discussion}
 
 The fixed-period threshold separates the existence of a finite lower bound
@@ -667,18 +930,20 @@ small displacements of the uniform state raise its energy after common
 translation is removed. In that same cell, compressing the certified block
 gives arbitrarily negative energy at the same density. A Hessian near the uniform
 configuration tests only the former behaviour. The open-block comparison tests
-boundedness over the full cell configuration space. The six-site example
-exhibits the same distinction with only five open sites. Its cubic term
-also shows why the positive semidefinite Hessian at equality needs a
-separate test. The argument does not classify the Hessian endpoints
-for periods greater than six.
+boundedness over the full cell configuration space. Theorem~\ref{thm:coexist}
+shows that the separation is possible for every even period from six onward
+by adjusting the ratio. At the local threshold a second harmonic couples
+to the first mode in the cubic part of the energy. For \(N\ge8\), choosing
+its amplitude at order \(s^2\) makes the averaged fourth-order coefficient
+negative. The four-site cell has a family of global minimizers
+at \(m=8\), as the midpoint argument in Section~4.4 shows.
 
 The setting is a classical potential-energy problem without a minimum gap.
 The threshold concerns a fixed finite cell. Thermodynamic stability in the
 sense of Ruelle concerns a lower bound per particle uniform in particle
 number~\cite{ruelle1970}. A positive minimum gap excludes the compression
 sequences used here and gives a different optimization problem. The theorem
-leaves open the geometry of the minimizers at ratios above
+leaves open the geometry of the minimizers in the bounded regime above
 \(3+2\sqrt{2}\). At a finite critical ratio for \(N\ge6\), a periodic
 minimizer has strictly lower energy than any configuration sequence
 approaching the boundary.
@@ -739,19 +1004,27 @@ python check\_collapse\_onset.py\\
 python check\_charge\_windows.py\\
 python check\_finite\_cells.py\\
 python check\_six\_site.py\\
-python check\_six\_site\_endpoint.py
+python check\_six\_site\_endpoint.py\\
+python check\_all\_periods.py\\
+python check\_phase\_average.py
 \end{quote}
 The scripts use only the Python standard library. The
 \nolinkurl{check_finite_cells.py} script independently checks the Fourier
 threshold formula and the signs at periods \(94\) and \(96\).
 The \nolinkurl{check_six_site.py} script checks the enclosure for \(\mu_2\).
-The \href{\repo/blob/a9385bce92ffab0798ab836f1983ef2ab28d41fa/check_six_site_endpoint.py}{six-site endpoint script} uses exact
+The \href{\repo/blob/d5de2144858c54c8bc7ae6345a7b6a99c2dfacce/check_six_site_endpoint.py}{six-site endpoint script} uses exact
 arithmetic in \(\mathbb{Q}(\sqrt{238})\) to check the derivatives in
 Proposition~\ref{prop:cubic} from all fifteen unordered pairs.
+The script \nolinkurl{check_all_periods.py} verifies the polynomial
+identities, the nineteen finite blocks and the truncation bound with
+rational arithmetic. The independent numerical check in
+\nolinkurl{check_phase_average.py} evaluates the fourth-order term using
+the periodic pair kernel at six selected periods. The proof of
+Proposition~\ref{prop:quartic} does not depend on numerical precision.
 
 \paragraph{Research assistance.}
-OpenAI Codex helped derive and check the arguments, including threshold
-attainment and the cubic variation, and contributed code and manuscript text.
+OpenAI Codex contributed to the proofs, code and writing, including the
+nonlinear variations and the truncated cotangent construction.
 The \href{https://github.com/orcarider7/paper-replication-lab/blob/main/REVIEW.md}{technical review record}
 describes the AI checks and their limits. This preprint has not undergone
 journal peer review.

@@ -80,6 +80,25 @@ $$
 
 Since $H_N$ decreases with even $N\ge4$, these comparisons prove the claimed first unstable period. For a particular decreasing direction at $N=96$, use $t=2/96$, $a=1$, $b=m(1-d)/(m-e)$ and the real part of the Fourier vector above. The quadratic form on $(1,b)$ is $\det M/(m-e)<0$.
 
+## The two thresholds
+
+For $m\ge1$ let $m_{\mathrm H}(N)=(H_N+\sqrt{H_N^2-4})/2$. Write $\mu_k$ for the [collapse threshold](collapse-ladder.md) at period $N=2k+2$. Each of the following statements holds for every even $N\ge6$.
+
+1. The thresholds satisfy $\mu_k<m_{\mathrm H}(N)$. At their respective endpoints, the periodic energy still attains a finite global minimum at $\mu_k$, and equal spacing is already a saddle at $m_{\mathrm H}(N)$.
+2. At that period collapse and a strict local minimum at equal spacing coexist precisely for $\mu_k<m<m_{\mathrm H}(N)$. Requiring this to be the first collapse adds the constraint $m\le\mu_{k-1}$. The intersection contains an open interval because both upper bounds exceed $\mu_k$.
+
+**Why the Hessian endpoint is a saddle.** At six sites the cubic test suffices. At eight or more sites, set $t=2/N$, take the first zero-mode amplitudes $a=(1,b)$ and use unit spacing. With $a_j,B_j$ indexed by parity, vary the positions along
+
+$$
+x_j(s)=j+s a_j\cos(\pi tj+\phi)+\pi s^2 B_j\sin(2\pi tj+2\phi).
+$$
+
+The first three energy coefficients vanish. In particular, the cubic term has only harmonics one and three, which sum to zero on each sublattice of $N/2\ge4$ sites. The phase average of the fourth coefficient is a strictly convex quadratic in $B$. Its minimum is strictly negative, so at least one fixed phase has a negative fourth coefficient. A relative shift of the two species raises the energy. The proof integrates over a continuous phase to handle the possible fourth harmonic at $N=8$. [Proposition 6 and factorization](finite-period-collapse.pdf#page=10) · [Direct pair check](check_phase_average.py)
+
+**Why the interval is nonempty.** For periods 6 through 42, use an open block with heavy positions $2z+z^3$ at the equally spaced nodes $z=-1,-1+2/k,\ldots,1$ and light sites at midpoints. Its energy is negative at $m=H_N-1/5<m_{\mathrm H}(N)$. At every even period from 44 onward, take $R=N+8$ and retain $-\cot(\pi i/R)$ for $5\le i\le R-5$, heavy at odd indices. At the original period's ratio $m_{\mathrm H}(N)$ the full grid with the pole omitted has energy below $-mR/2$. The eight deletions raise the energy by at most $m(1000/R+15500/R^2)<mR/2$. This leaves a negative block of exactly $N-1$ sites. [Theorem 7](finite-period-collapse.pdf#page=12) · [Exact calculation](check_all_periods.py)
+
+Four sites are exceptional. Both thresholds equal 8, and [midpoint configurations](four-sites.md) form a family of global minima at equality.
+
 ## A finite cluster with an exact collapse coefficient
 
 **Theorem 2.** Let $N\ge6$ be even, $0<\alpha<1$, $A=(m-1)/2$, and $B=(m+1)/2$. Define the ordered real positions
